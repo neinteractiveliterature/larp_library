@@ -67,8 +67,8 @@ __metadata:
   linkType: hard
 
 "@aws-sdk/client-s3@npm:^3.1161.0":
-  version: 3.1179.0
-  resolution: "@aws-sdk/client-s3@npm:3.1179.0"
+  version: 3.1180.0
+  resolution: "@aws-sdk/client-s3@npm:3.1180.0"
   dependencies:
     "@aws-sdk/checksums": "npm:^3.1002.7"
     "@aws-sdk/core": "npm:^3.981.2"
@@ -81,13 +81,13 @@ __metadata:
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
-  checksum: 10/93459e06f5d97783414e72ebd905b94cfc6a9fef1cd8e0bce0d3e72ea9882e204b579807ead9b7b153c0bfc4c362fe72aafa56a75e7b864dc75dd8efaebce942
+  checksum: 10/f97a9f0c769e627f70408910976c1650e954e83ffe7d753f39619df14ffb9ad3d869c82d4c40c81977b29757a91a8386b7df3cbce5b4bd182ec20e7fed2b4222
   languageName: node
   linkType: hard
 
 "@aws-sdk/client-sesv2@npm:^3.1161.0":
-  version: 3.1179.0
-  resolution: "@aws-sdk/client-sesv2@npm:3.1179.0"
+  version: 3.1180.0
+  resolution: "@aws-sdk/client-sesv2@npm:3.1180.0"
   dependencies:
     "@aws-sdk/core": "npm:^3.981.2"
     "@aws-sdk/credential-provider-node": "npm:^3.972.99"
@@ -98,7 +98,7 @@ __metadata:
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
-  checksum: 10/c8c738f3f47e40035105bad773c191960fcb410282f7f6fa3726ba677ff2f597ccae0aba95924baf5cdb075c51566183b1d53f3684e5b3d3b5e0b53a7434b909
+  checksum: 10/a7105f3f9835e742df16d55b5e9ff895b7d0a28683ec254918ef619c25ea708c8b3bd057348a308f110d490f8788733a468f99d1898d26b3815a91e1f268e73b
   languageName: node
   linkType: hard
 
@@ -273,8 +273,8 @@ __metadata:
   linkType: hard
 
 "@aws-sdk/s3-request-presigner@npm:^3.1161.0":
-  version: 3.1179.0
-  resolution: "@aws-sdk/s3-request-presigner@npm:3.1179.0"
+  version: 3.1180.0
+  resolution: "@aws-sdk/s3-request-presigner@npm:3.1180.0"
   dependencies:
     "@aws-sdk/core": "npm:^3.981.2"
     "@aws-sdk/signature-v4-multi-region": "npm:^3.996.52"
@@ -282,7 +282,7 @@ __metadata:
     "@smithy/core": "npm:^3.41.1"
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
-  checksum: 10/bfbac0d086cbd6215f053487c5c2056c367354f3971f9565b5b91855052eb4c7b89681247cfe3c14d244586f805250f3ef61fd7460c850ccdec12fcd5eb60b6b
+  checksum: 10/6131e009aaa0525a0cfd77be0c7c9613a3d1fe436334c3f7c12e4314ee83c1415c305123e85e88714f1b997529c088a1e40894c72e6d1e304016ad408e61655a
   languageName: node
   linkType: hard
 
