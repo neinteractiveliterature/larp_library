@@ -2585,8 +2585,8 @@ __metadata:
   linkType: hard
 
 "@react-email/render@npm:^2.2.0":
-  version: 2.3.1
-  resolution: "@react-email/render@npm:2.3.1"
+  version: 2.3.2
+  resolution: "@react-email/render@npm:2.3.2"
   dependencies:
     entities: "npm:^4.5.0"
     html-to-text: "npm:^10.0.1"
@@ -2595,7 +2595,7 @@ __metadata:
   peerDependencies:
     react: ^18.0 || ^19.0 || ^19.0.0-rc
     react-dom: ^18.0 || ^19.0 || ^19.0.0-rc
-  checksum: 10/1ada2be12a1cdce40a1d9cffe8ec0cc1850eaddcd7c1e85a33c6ce86299fd07c455acc6dbde6d667371dd3e5f424186e0555f5a238b98d4e622cf023f495ec9b
+  checksum: 10/6b088afabf32028e178740d27374622049aced36fc143deee99382ca2e5643b21f6773bbdf1bfa8ee254e821cbba4ec7584235d29bd474430ceafd44f878359b
   languageName: node
   linkType: hard
 
