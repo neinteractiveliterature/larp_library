@@ -6547,9 +6547,9 @@ __metadata:
   linkType: hard
 
 "nodemailer@npm:^10.3.1":
-  version: 10.6.3
-  resolution: "nodemailer@npm:10.6.3"
-  checksum: 10/a44c44fc4ddf60ae547e39e16e401764cb88d4d6f4b8ff577b1752902c9da889ba3a44051012dead15e3ec652dadc8b08410c9779d2b9160875638cae06e5df3
+  version: 10.6.6
+  resolution: "nodemailer@npm:10.6.6"
+  checksum: 10/13128e106f7e69ba8132c19e0622677d65d81230c4a712daa2bca60ef97a9630833873a4a7c42b3c978996dc24867788d968b0fa6dc085ae3ce6abce9325be52
   languageName: node
   linkType: hard
 
