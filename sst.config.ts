@@ -89,8 +89,10 @@ export default $config({
         // Without this, files that drop out of the build linger in the bucket, and in CloudFront's routing, serving stale
         // content for those paths after the code no longer produces them.
         assets: { purge: true },
-        // Gives the web function access to the uploads bucket: presigning uploads, checking they arrived, deleting files
-        link: [uploadsBucket],
+        // Gives the web function access to the uploads bucket: presigning uploads, checking they arrived, deleting files.
+        // The secrets are linked to the server function alone (see `transform` below), except under `sst dev`, where the
+        // dev server is the command this component's links are given to.
+        link: $dev ? [uploadsBucket, ...config.links] : [uploadsBucket],
         permissions: [
           // Sending the brand emails through SES (larplibrary.org is a verified SES identity, managed in neil-terraform)
           { actions: ['ses:SendEmail', 'ses:SendRawEmail'], resources: ['*'] },
