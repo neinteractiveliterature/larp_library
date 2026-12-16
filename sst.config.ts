@@ -31,12 +31,6 @@ export default $config({
     };
   },
   async run() {
-    const databaseUrl = new sst.Secret('DATABASE_URL');
-    const betterAuthSecret = new sst.Secret('BETTER_AUTH_SECRET');
-    // This app's registered OAuth application on Intercode
-    const intercodeAppId = new sst.Secret('INTERCODE_APP_ID');
-    const intercodeAppSecret = new sst.Secret('INTERCODE_APP_SECRET');
-
     // Production's bucket already exists (and is managed by neil-terraform, including its CORS rules), so it's imported
     // rather than created.  Other stages get a bucket of their own.
     const uploadsBucket =
@@ -49,17 +43,15 @@ export default $config({
     // Not a secret: it ships to the browser
     const sentryDsn = 'https://29f53aa57e6984c5f905eb0dad4630a4@o4506357087076352.ingest.us.sentry.io/4512023434166272';
 
-    // The full set of environment variables every Lambda that runs app code boots with (the web function, the migrator,
-    // and later the job handlers). Each of them imports app/.server/env.ts, which validates all of it, so a
-    // function given only the variables it "currently uses" would break the day its code reaches a module that wants
-    // another one.
-    const appEnvironment = {
-      DATABASE_URL: databaseUrl.value,
-      BETTER_AUTH_SECRET: betterAuthSecret.value,
+    // The secrets and environment variables come from the manifest the app validates its settings against
+    // (app/.server/envManifest.ts). Every Lambda that runs app code gets all of both (web now, and later the job
+    // handlers): each loads the whole of app/.server/env.ts, so a function given only what it "currently uses" would
+    // break the day its code reaches a module that wants another one.
+    const { configInfra } = await import('@ballast-js/config/sst');
+    const { manifest } = await import('./app/.server/envManifest');
+    const config = configInfra(manifest, {
       INTERCODE_URL: 'https://www.neilhosting.net',
       SENTRY_DSN: sentryDsn,
-      INTERCODE_APP_ID: intercodeAppId.value,
-      INTERCODE_APP_SECRET: intercodeAppSecret.value,
       AWS_S3_BUCKET: uploadsBucket.name,
       // A stage other than production has no domain of its own. To sign in on one, give the address it's reached at (its
       // CloudFront address, which is known only after the first deploy) as APP_URL_BASE in the environment of the deploy.
@@ -67,6 +59,9 @@ export default $config({
         $app.stage === 'production'
           ? 'https://www.larplibrary.org'
           : (process.env['APP_URL_BASE'] ?? 'http://localhost:3042'),
+    });
+    const appEnvironment = {
+      ...config.environment,
       NODE_EXTRA_CA_CERTS: '/var/task/rds-global-bundle.pem',
       // Read by the Sentry SDK itself, which otherwise tags every event as the default environment, with no release
       SENTRY_ENVIRONMENT: $app.stage,
@@ -81,6 +76,7 @@ export default $config({
       // The migrations folder is bundled too, by databaseMigratorInfra
       copyFiles: [RDS_CA_BUNDLE],
       environment: appEnvironment,
+      link: config.links,
       runtime: 'nodejs22.x',
       nodejs: { sourcemap: true },
       hook: { postbuild: (dir) => processSentrySourceMaps(dir, false) },
@@ -123,6 +119,9 @@ export default $config({
         },
         transform: {
           server(args) {
+            // The secrets are linked to the server function alone. Linking them to the component would also put their
+            // values in the build command's environment, where `sst diff` prints them.
+            args.link = $resolve([args.link]).apply(([link]) => [...(link ?? []), ...config.links]);
             const existing = Array.isArray(args.copyFiles) ? args.copyFiles : [];
             args.copyFiles = [...existing, ...COPY_FILES];
             // The production RDS instance is shared with other apps and caps out at 100 connections. Each concurrent
