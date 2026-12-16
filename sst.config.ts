@@ -46,6 +46,9 @@ export default $config({
 
     const sentryRelease = process.env['SENTRY_RELEASE'] ?? process.env['GITHUB_SHA'];
 
+    // Not a secret: it ships to the browser
+    const sentryDsn = 'https://29f53aa57e6984c5f905eb0dad4630a4@o4506357087076352.ingest.us.sentry.io/4512023434166272';
+
     // The full set of environment variables every Lambda that runs app code boots with (the web function, the migrator,
     // and later the job handlers). Each of them imports app/.server/env.ts, which validates all of it, so a
     // function given only the variables it "currently uses" would break the day its code reaches a module that wants
@@ -54,8 +57,7 @@ export default $config({
       DATABASE_URL: databaseUrl.value,
       BETTER_AUTH_SECRET: betterAuthSecret.value,
       INTERCODE_URL: 'https://www.neilhosting.net',
-      // Not a secret: it ships to the browser
-      SENTRY_DSN: 'https://29f53aa57e6984c5f905eb0dad4630a4@o4506357087076352.ingest.us.sentry.io/4512023434166272',
+      SENTRY_DSN: sentryDsn,
       INTERCODE_APP_ID: intercodeAppId.value,
       INTERCODE_APP_SECRET: intercodeAppSecret.value,
       AWS_S3_BUCKET: uploadsBucket.name,
@@ -106,7 +108,13 @@ export default $config({
                 redirects: ['library.interactiveliterature.org'],
               }
             : undefined,
-        environment: appEnvironment,
+        environment: {
+          ...appEnvironment,
+          // Built into the browser bundle: see app/entry.client.tsx
+          VITE_SENTRY_DSN: sentryDsn,
+          VITE_SENTRY_ENVIRONMENT: $app.stage,
+          ...(sentryRelease ? { VITE_SENTRY_RELEASE: sentryRelease } : {}),
+        },
         server: {
           runtime: 'nodejs22.x',
           architecture: 'arm64',

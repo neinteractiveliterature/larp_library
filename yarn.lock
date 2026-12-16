@@ -7634,7 +7634,6 @@ __metadata:
     "@react-email/render": "npm:^2.2.0"
     "@react-router/dev": "npm:8.5.4"
     "@react-router/node": "npm:8.5.4"
-    "@sentry/browser": "npm:11.27.0"
     "@sentry/cli": "npm:^4.8.0"
     "@sentry/react-router": "npm:^11.10.0"
     "@testing-library/dom": "npm:^10.4.1"
