@@ -1,6 +1,7 @@
+import { withAdvisoryLock } from '@ballast-js/database';
 import { and, asc, eq, sql } from 'drizzle-orm';
 import type { DbOrTx, ReadDb } from '~/.server/db';
-import { moveItem, withOrderedListLock } from '~/.server/db/orderedList.server';
+import { moveItem } from '~/.server/db/orderedList.server';
 import { projectFiles } from '~/.server/db/schema';
 
 /** A file with its project, which has its brand */
@@ -48,7 +49,7 @@ export async function appendProjectFile(
     filesize: number;
   },
 ) {
-  return withOrderedListLock(db, `project_files:${projectId}`, async (tx) => {
+  return withAdvisoryLock(db, `project_files:${projectId}`, async (tx) => {
     const [{ last }] = await tx
       .select({ last: sql<number>`coalesce(max(${projectFiles.position}), 0)` })
       .from(projectFiles)
@@ -64,7 +65,7 @@ export async function appendProjectFile(
 
 /** Deletes a file, closing up the gap in the order of the project's others */
 export async function removeProjectFile(db: DbOrTx, file: { id: number; projectId: number }) {
-  await withOrderedListLock(db, `project_files:${file.projectId}`, async (tx) => {
+  await withAdvisoryLock(db, `project_files:${file.projectId}`, async (tx) => {
     await tx.delete(projectFiles).where(eq(projectFiles.id, file.id));
     await numberFiles(tx, await fileIdsInOrder(tx, file.projectId));
   });
@@ -72,7 +73,7 @@ export async function removeProjectFile(db: DbOrTx, file: { id: number; projectI
 
 /** Moves a file to `destinationIndex` (counting from 0) in its project's list of files */
 export async function moveProjectFileTo(db: DbOrTx, file: { id: number; projectId: number }, destinationIndex: number) {
-  await withOrderedListLock(db, `project_files:${file.projectId}`, async (tx) => {
+  await withAdvisoryLock(db, `project_files:${file.projectId}`, async (tx) => {
     const ids = await fileIdsInOrder(tx, file.projectId);
     await numberFiles(tx, moveItem(ids, ids.indexOf(file.id), destinationIndex));
   });
