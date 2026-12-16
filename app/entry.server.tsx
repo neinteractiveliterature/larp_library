@@ -1,5 +1,6 @@
 import { PassThrough } from 'node:stream';
 
+import { sentryAdapter } from '@ballast-js/errors/sentry';
 import { createReadableStreamFromReadable } from '@react-router/node';
 import * as Sentry from '@sentry/react-router';
 import { isbot } from 'isbot';
@@ -8,6 +9,7 @@ import { renderToPipeableStream } from 'react-dom/server';
 import type { EntryContext } from 'react-router';
 import { isRouteErrorResponse, ServerRouter } from 'react-router';
 import { env } from '~/.server/env';
+import { errors } from '~/.server/errors';
 
 const sentryDebug = !!env.SENTRY_DEBUG_LOGGING;
 
@@ -15,6 +17,7 @@ const sentryDebug = !!env.SENTRY_DEBUG_LOGGING;
 // AWS_LAMBDA_FUNCTION_NAME is set): not in development or tests, which have no DSN worth reporting to.
 if (env.SENTRY_DSN && env.AWS_LAMBDA_FUNCTION_NAME) {
   Sentry.init({ dsn: env.SENTRY_DSN, tracesSampleRate: 1.0, debug: sentryDebug });
+  errors.use(sentryAdapter(Sentry));
 }
 
 export const streamTimeout = 5_000;
