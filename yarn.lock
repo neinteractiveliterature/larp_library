@@ -506,9 +506,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/database@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@ballast-js/database@npm:0.2.0"
+"@ballast-js/config@npm:^0.3.1":
+  version: 0.3.1
+  resolution: "@ballast-js/config@npm:0.3.1"
+  peerDependencies:
+    sst: ^4.0.0
+    zod: ^4.0.0
+  peerDependenciesMeta:
+    sst:
+      optional: true
+  checksum: 10/8d84940aee7e073f4d3b01c09e1c1744d6c28ddca899017b3848606775c2b6c6464e1f81c504ef179c83b30f989d826fafb6135230f6fcd2dafab6a97a5f604f
+  languageName: node
+  linkType: hard
+
+"@ballast-js/database@npm:^0.3.1":
+  version: 0.3.1
+  resolution: "@ballast-js/database@npm:0.3.1"
   peerDependencies:
     drizzle-orm: ^0.45.4
     pg: ^8.13.0
@@ -516,13 +529,13 @@ __metadata:
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10/8a508da122f6063f8fcd36b11fe995133a3c021d09ba13c4bdf23a4f32743ea8a20a6794a312518d9e90ad5822c93b9631e76e89b43dd07d8ab9dea1a0508377
+  checksum: 10/804b95a89937abd205c9613db49c1b3317341df44b589e56ad3ef76acfdd5027b61ca854c4309c4c4844a94f66170c9b23cb03e668ba85776aeb9af3267bd74f
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "@ballast-js/errors@npm:0.3.0"
+"@ballast-js/errors@npm:^0.3.1":
+  version: 0.3.1
+  resolution: "@ballast-js/errors@npm:0.3.1"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -531,7 +544,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10/2d138809817460f9e61f2ed0052ef0fc30f6fe021969c58b22c2b502bdcf8cefe5f43e0b8f3ea5518187310783e330fe843d537c743ed37dd01bd3ebe28841ab
+  checksum: 10/63fb1bb89f76655be746d60c1a0e72bffd0cc13102a61edc16ca2ccdb957bc08eae03492d70df17794ff797ef7b1a6f7acdaa77eeefbfb0e1d4cba1adce00724
   languageName: node
   linkType: hard
 
@@ -7620,8 +7633,9 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3.1161.0"
     "@aws-sdk/client-sesv2": "npm:^3.1161.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
-    "@ballast-js/database": "npm:^0.2.0"
-    "@ballast-js/errors": "npm:^0.3.0"
+    "@ballast-js/config": "npm:^0.3.1"
+    "@ballast-js/database": "npm:^0.3.1"
+    "@ballast-js/errors": "npm:^0.3.1"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
     "@dnd-kit/core": "npm:6.3.1"
