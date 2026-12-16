@@ -1,10 +1,9 @@
+import * as Sentry from '@sentry/react-router';
 import { useEffect } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLoaderData } from 'react-router';
 import AppProviders from '~/components/AppProviders';
-import { initSentry } from '~/lib/initSentry';
 import { formatPageTitle } from '~/lib/pageTitle';
 import RouteErrorDisplay from '~/components/RouteErrorDisplay';
-import { env } from '~/.server/env';
 import { userContext } from '~/.server/lib/authContext';
 import { authMiddleware } from '~/.server/lib/authMiddleware';
 import type { Route } from './+types/root';
@@ -20,7 +19,7 @@ export function meta() {
 export const middleware: Route.MiddlewareFunction[] = [authMiddleware];
 
 export function loader({ context }: Route.LoaderArgs) {
-  return { sentryDsn: env.SENTRY_DSN ?? null, currentUserId: context.get(userContext)?.id ?? null };
+  return { currentUserId: context.get(userContext)?.id ?? null };
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -46,9 +45,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function Root() {
-  const { sentryDsn, currentUserId } = useLoaderData<typeof loader>();
+  const { currentUserId } = useLoaderData<typeof loader>();
 
-  useEffect(() => initSentry(sentryDsn, currentUserId), [sentryDsn, currentUserId]);
+  useEffect(() => {
+    Sentry.setUser(currentUserId == null ? null : { id: String(currentUserId) });
+  }, [currentUserId]);
 
   return (
     <AppProviders>

@@ -520,9 +520,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@ballast-js/errors@npm:0.2.0"
+"@ballast-js/errors@npm:^0.3.0":
+  version: 0.3.0
+  resolution: "@ballast-js/errors@npm:0.3.0"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -531,7 +531,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10/5442da1fb9cf298274a7c80f9ab4902fae242fa723c86b326b3cccf3e6e15e25c72e692981d51f0fb84965187869780aae63d62c46260cd96ec0308c511bd838
+  checksum: 10/2d138809817460f9e61f2ed0052ef0fc30f6fe021969c58b22c2b502bdcf8cefe5f43e0b8f3ea5518187310783e330fe843d537c743ed37dd01bd3ebe28841ab
   languageName: node
   linkType: hard
 
@@ -7621,7 +7621,7 @@ __metadata:
     "@aws-sdk/client-sesv2": "npm:^3.1161.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
     "@ballast-js/database": "npm:^0.2.0"
-    "@ballast-js/errors": "npm:^0.2.0"
+    "@ballast-js/errors": "npm:^0.3.0"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
     "@dnd-kit/core": "npm:6.3.1"
@@ -7634,7 +7634,6 @@ __metadata:
     "@react-email/render": "npm:^2.2.0"
     "@react-router/dev": "npm:8.5.4"
     "@react-router/node": "npm:8.5.4"
-    "@sentry/browser": "npm:11.27.0"
     "@sentry/cli": "npm:^4.8.0"
     "@sentry/react-router": "npm:^11.10.0"
     "@testing-library/dom": "npm:^10.4.1"
