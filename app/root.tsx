@@ -1,7 +1,8 @@
+import * as Sentry from '@sentry/browser';
 import { useEffect } from 'react';
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLoaderData } from 'react-router';
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLoaderData, useRouteLoaderData } from 'react-router';
 import AppProviders from '~/components/AppProviders';
-import { initSentry } from '~/lib/initSentry';
+import { SENTRY_CONFIG_META_NAME, type SentryConfig } from '~/lib/initSentry';
 import { formatPageTitle } from '~/lib/pageTitle';
 import RouteErrorDisplay from '~/components/RouteErrorDisplay';
 import { env } from '~/.server/env';
@@ -20,10 +21,19 @@ export function meta() {
 export const middleware: Route.MiddlewareFunction[] = [authMiddleware];
 
 export function loader({ context }: Route.LoaderArgs) {
-  return { sentryDsn: env.SENTRY_DSN ?? null, currentUserId: context.get(userContext)?.id ?? null };
+  const sentry: SentryConfig = {
+    dsn: env.SENTRY_DSN,
+    environment: env.SENTRY_ENVIRONMENT,
+    release: env.SENTRY_RELEASE,
+    currentUserId: context.get(userContext)?.id,
+  };
+  return { sentry };
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  // Missing if the root loader itself failed
+  const sentry = useRouteLoaderData<typeof loader>('root')?.sentry;
+
   return (
     <html lang="en">
       <head>
@@ -33,6 +43,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        {sentry && <meta name={SENTRY_CONFIG_META_NAME} content={JSON.stringify(sentry)} />}
         <Meta />
         <Links />
       </head>
@@ -46,9 +57,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function Root() {
-  const { sentryDsn, currentUserId } = useLoaderData<typeof loader>();
+  const { currentUserId } = useLoaderData<typeof loader>().sentry;
 
-  useEffect(() => initSentry(sentryDsn, currentUserId), [sentryDsn, currentUserId]);
+  // entry.client.tsx starts Sentry; this keeps the user current if they change without a full page load
+  useEffect(() => Sentry.setUser(currentUserId == null ? null : { id: String(currentUserId) }), [currentUserId]);
 
   return (
     <AppProviders>
