@@ -10,6 +10,14 @@
 const RDS_CA_BUNDLE = { from: 'rds-global-bundle.pem', to: './rds-global-bundle.pem' };
 const COPY_FILES = [{ from: 'drizzle', to: './drizzle' }, RDS_CA_BUNDLE];
 
+// Maps a Lambda bundle's stack frames back to source in Sentry: injects debug IDs, uploads the source maps and strips the
+// .map files from the deployed zip. The browser's are handled in react-router.config.ts. The release is finalized by the
+// one function that owns it (the web server).
+async function processSentrySourceMaps(dir: string, finalizeRelease: boolean) {
+  const { uploadSourceMaps } = await import('@ballast-js/errors/sentry/sourcemaps');
+  await uploadSourceMaps(dir, { finalizeRelease });
+}
+
 export default $config({
   app(input) {
     return {
@@ -65,16 +73,15 @@ export default $config({
 
     // Runs every pending Drizzle migration before the web function is deployed (and, since the web function depends on this
     // invocation, before it starts serving the new code).
-    const migrator = new sst.aws.Function('MigratorFn', {
+    const { databaseMigratorInfra } = await import('@ballast-js/database/sst');
+    const migrator = databaseMigratorInfra({
       handler: 'app/.server/handlers/migrate.handler',
-      copyFiles: COPY_FILES,
-      timeout: '10 minutes',
+      // The migrations folder is bundled too, by databaseMigratorInfra
+      copyFiles: [RDS_CA_BUNDLE],
       environment: appEnvironment,
       runtime: 'nodejs22.x',
-    });
-    const migratorInvocation = new aws.lambda.Invocation('MigratorInvocation', {
-      functionName: migrator.name,
-      input: JSON.stringify({ now: new Date().toISOString() }),
+      nodejs: { sourcemap: true },
+      hook: { postbuild: (dir) => processSentrySourceMaps(dir, false) },
     });
 
     new sst.aws.React(
@@ -115,10 +122,12 @@ export default $config({
             // (a crawler, say) exhaust the database and take the other apps down with it. Beyond this, requests are
             // throttled instead.
             args.concurrency = { reserved: 15 };
+            args.nodejs = $resolve([args.nodejs]).apply(([nodejs]) => ({ ...nodejs, sourcemap: true }));
+            args.hook = { postbuild: (dir) => processSentrySourceMaps(dir, true) };
           },
         },
       },
-      { dependsOn: [migratorInvocation] },
+      { dependsOn: [migrator.invocation] },
     );
   },
 });
