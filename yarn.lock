@@ -506,22 +506,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/config@npm:^0.3.1":
-  version: 0.3.1
-  resolution: "@ballast-js/config@npm:0.3.1"
+"@ballast-js/config@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@ballast-js/config@npm:0.4.0"
   peerDependencies:
     sst: ^4.0.0
     zod: ^4.0.0
   peerDependenciesMeta:
     sst:
       optional: true
-  checksum: 10/8d84940aee7e073f4d3b01c09e1c1744d6c28ddca899017b3848606775c2b6c6464e1f81c504ef179c83b30f989d826fafb6135230f6fcd2dafab6a97a5f604f
+  checksum: 10/944e160381396381bae3bc07b6a02ffc00790b7a5c6c39975686b6e7cf1d2bceb2d045719d731db6defb24ffd929b09bf6a3baa0c080a5aa9b9c398754d526e1
   languageName: node
   linkType: hard
 
-"@ballast-js/database@npm:^0.3.1":
-  version: 0.3.1
-  resolution: "@ballast-js/database@npm:0.3.1"
+"@ballast-js/database@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@ballast-js/database@npm:0.4.0"
   peerDependencies:
     drizzle-orm: ^0.45.4
     pg: ^8.13.0
@@ -529,13 +529,13 @@ __metadata:
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10/804b95a89937abd205c9613db49c1b3317341df44b589e56ad3ef76acfdd5027b61ca854c4309c4c4844a94f66170c9b23cb03e668ba85776aeb9af3267bd74f
+  checksum: 10/a6dfe93f3f22ee788483e835fd29e035898589461b5e58a318f8135700902414d861feec5b519cb7a3cb0c02510e458b6ff7dec8e82195739bffb0230ae6313d
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.3.1":
-  version: 0.3.1
-  resolution: "@ballast-js/errors@npm:0.3.1"
+"@ballast-js/errors@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@ballast-js/errors@npm:0.4.0"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -544,7 +544,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10/63fb1bb89f76655be746d60c1a0e72bffd0cc13102a61edc16ca2ccdb957bc08eae03492d70df17794ff797ef7b1a6f7acdaa77eeefbfb0e1d4cba1adce00724
+  checksum: 10/9975ce2dbad5f528506efceb5ab181040adcf7bf663d69f58fb7910aa4007e6f6b47288f7960678ff26ee4cbe7fc76743b324ad116679c7fbcfbe9e3163ca694
   languageName: node
   linkType: hard
 
@@ -7633,9 +7633,9 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3.1161.0"
     "@aws-sdk/client-sesv2": "npm:^3.1161.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
-    "@ballast-js/config": "npm:^0.3.1"
-    "@ballast-js/database": "npm:^0.3.1"
-    "@ballast-js/errors": "npm:^0.3.1"
+    "@ballast-js/config": "npm:^0.4.0"
+    "@ballast-js/database": "npm:^0.4.0"
+    "@ballast-js/errors": "npm:^0.4.0"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
     "@dnd-kit/core": "npm:6.3.1"
