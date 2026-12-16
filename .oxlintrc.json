@@ -132,6 +132,23 @@
         "prefer-rest-params": "error",
         "prefer-spread": "error"
       }
+    },
+    {
+      "files": ["app/routes/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "~/.server/db",
+                "allowTypeImports": true,
+                "message": "Routes get a read-only database from context.get(readDbContext) (~/.server/lib/dbContext); writes go through app/.server/repositories."
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
