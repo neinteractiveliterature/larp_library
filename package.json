@@ -16,7 +16,7 @@
     "@aws-sdk/client-sesv2": "^3.1161.0",
     "@aws-sdk/s3-request-presigner": "^3.1161.0",
     "@ballast-js/database": "^0.2.0",
-    "@ballast-js/errors": "^0.2.0",
+    "@ballast-js/errors": "^0.3.0",
     "@casl/ability": "^7.1.1",
     "@codemirror/lang-markdown": "6.5.2",
     "@dnd-kit/core": "6.3.1",
