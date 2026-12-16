@@ -520,15 +520,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.1.3":
-  version: 0.1.3
-  resolution: "@ballast-js/errors@npm:0.1.3"
+"@ballast-js/errors@npm:^0.2.0":
+  version: 0.2.0
+  resolution: "@ballast-js/errors@npm:0.2.0"
   peerDependencies:
     "@sentry/cli": ^4.8.0
+    react-router: ^8.0.0
   peerDependenciesMeta:
     "@sentry/cli":
       optional: true
-  checksum: 10/8dc6d1e33296a11aa2ebd3322f24fe19f9d9a8edc722d4a70bad4265f5c3c86f2bc3f6d066fb4d72e27c0e53c4ea24f2208a577d922ca6ad35d68c5d9960eb38
+    react-router:
+      optional: true
+  checksum: 10/5442da1fb9cf298274a7c80f9ab4902fae242fa723c86b326b3cccf3e6e15e25c72e692981d51f0fb84965187869780aae63d62c46260cd96ec0308c511bd838
   languageName: node
   linkType: hard
 
@@ -7618,7 +7621,7 @@ __metadata:
     "@aws-sdk/client-sesv2": "npm:^3.1161.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
     "@ballast-js/database": "npm:^0.2.0"
-    "@ballast-js/errors": "npm:^0.1.3"
+    "@ballast-js/errors": "npm:^0.2.0"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
     "@dnd-kit/core": "npm:6.3.1"

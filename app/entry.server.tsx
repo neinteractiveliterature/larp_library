@@ -1,5 +1,6 @@
 import { PassThrough } from 'node:stream';
 
+import { reactRouterErrors } from '@ballast-js/errors/react-router';
 import { sentryAdapter } from '@ballast-js/errors/sentry';
 import { createReadableStreamFromReadable } from '@react-router/node';
 import * as Sentry from '@sentry/react-router';
@@ -7,7 +8,7 @@ import { isbot } from 'isbot';
 import type { RenderToPipeableStreamOptions } from 'react-dom/server';
 import { renderToPipeableStream } from 'react-dom/server';
 import type { EntryContext } from 'react-router';
-import { isRouteErrorResponse, ServerRouter } from 'react-router';
+import { ServerRouter } from 'react-router';
 import { env } from '~/.server/env';
 import { errors } from '~/.server/errors';
 
@@ -22,25 +23,11 @@ if (env.SENTRY_DSN && env.AWS_LAMBDA_FUNCTION_NAME) {
 
 export const streamTimeout = 5_000;
 
-export async function handleError(error: unknown, { request }: { request: Request }) {
-  // A request abandoned partway, because the visitor navigated away, is normal
-  if (request.signal.aborted) {
-    return;
-  }
-
-  // React Router reports "no route matched" as an error response, and a POST to a route with only a loader as 405. Those are
-  // visitors and bots asking for things that aren't there, not bugs.
-  if (isRouteErrorResponse(error) && (error.status === 404 || error.status === 405)) {
-    return;
-  }
-
-  if (sentryDebug) {
-    console.error('[handleError]', { url: request.url, method: request.method, error });
-  }
-
-  // React Router doesn't wait for this, so it can only queue the event; handleRequest sends it before the function freezes.
-  Sentry.captureException(error, { mechanism: { type: 'react-router', handled: false } });
-}
+// Take both: `instrumentations` holds each response until the report is sent, before the Lambda can freeze.
+// Sentry directly, not errors.report: marking the error unhandled is particular to Sentry.
+export const { handleError, instrumentations } = reactRouterErrors(errors, {
+  report: (error) => Sentry.captureException(error, { mechanism: { type: 'react-router', handled: false } }),
+});
 
 export default async function handleRequest(
   request: Request,
@@ -53,12 +40,7 @@ export default async function handleRequest(
     return new Response(null, { status: responseStatusCode, headers: responseHeaders });
   }
 
-  try {
-    return await renderRequest(request, responseStatusCode, responseHeaders, routerContext);
-  } finally {
-    // The Lambda's execution context can end as soon as the response is ready, so send anything handleError queued first.
-    await Sentry.flush(2000);
-  }
+  return renderRequest(request, responseStatusCode, responseHeaders, routerContext);
 }
 
 function renderRequest(
