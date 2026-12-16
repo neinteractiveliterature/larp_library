@@ -44,6 +44,24 @@ jobs:
         uses: LoveToKnow/slackify-markdown-action@v1.1.1
         with:
           text: ${{ github.event.release.body }}
+      - name: Fit the release notes into a Slack block
+        id: fit-release-notes
+        env:
+          NOTES: ${{ steps.format-release-notes.outputs.text }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+        # Slack rejects the whole message if a section's text is over 3000 characters
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
+          import json, os
+
+          notes = os.environ["NOTES"]
+          if len(notes) > 3000:
+              link = f"\n…\n<{os.environ['RELEASE_URL']}|Read the full release notes>"
+              # Cut at a line break, so that no link or formatting is left half-written
+              notes = notes[: 3000 - len(link) + 1].rsplit("\n", 1)[0][: 3000 - len(link)] + link
+
+          print(f"json={json.dumps(notes)}")
+          PYTHON
       - name: Post about release to Slack
         id: slack
         uses: slackapi/slack-github-action@v4.1.0
@@ -68,7 +86,7 @@ jobs:
                   "type": "section",
                   "text": {
                     "type": "mrkdwn",
-                    "text": ${{ toJSON(steps.format-release-notes.outputs.text) }}
+                    "text": ${{ steps.fit-release-notes.outputs.json }}
                   }
                 }
               ]
