@@ -557,6 +557,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ballast-js/database@npm:^0.5.0":
+  version: 0.5.1
+  resolution: "@ballast-js/database@npm:0.5.1"
+  peerDependencies:
+    drizzle-orm: ^0.45.4
+    pg: ^8.13.0
+    react-router: ^8.0.0
+  peerDependenciesMeta:
+    react-router:
+      optional: true
+  checksum: 10/1d6ad694fd0fdbc6f2bcf9dfe41f87111f5b0d4e0e77a1167f3c754d307f675ea9e5d4c480be8a40ca411f2b964d37545aa71f04a8bc9a28d3f9f1f720e107ce
+  languageName: node
+  linkType: hard
+
 "@ballast-js/errors@npm:^0.4.3":
   version: 0.4.3
   resolution: "@ballast-js/errors@npm:0.4.3"
@@ -7659,7 +7673,7 @@ __metadata:
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
     "@ballast-js/attachments": "npm:^0.4.3"
     "@ballast-js/config": "npm:^0.4.3"
-    "@ballast-js/database": "npm:^0.4.3"
+    "@ballast-js/database": "npm:^0.5.0"
     "@ballast-js/errors": "npm:^0.4.3"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
