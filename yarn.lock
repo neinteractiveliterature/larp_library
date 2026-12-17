@@ -530,16 +530,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/config@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/config@npm:0.4.3"
+"@ballast-js/config@npm:^0.5.0":
+  version: 0.5.1
+  resolution: "@ballast-js/config@npm:0.5.1"
   peerDependencies:
     sst: ^4.0.0
     zod: ^4.0.0
   peerDependenciesMeta:
     sst:
       optional: true
-  checksum: 10/366698ae96c08673aae45469af2247d0d0899519980265510e3dbd029c3280ce4394279dae3a8ca774d447630559367232e82446e8c32de34b38b3614bb7aec5
+  checksum: 10/9663f8ae007930a959ef835ae0369d027138baf91f0cfb0f1e5f11f841ae7fddd3992be04576a50e74a08332c26eaf0c933c3d469a4380245227858b132d4c0d
   languageName: node
   linkType: hard
 
@@ -7658,7 +7658,7 @@ __metadata:
     "@aws-sdk/client-sesv2": "npm:^3.1161.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
     "@ballast-js/attachments": "npm:^0.4.3"
-    "@ballast-js/config": "npm:^0.4.3"
+    "@ballast-js/config": "npm:^0.5.0"
     "@ballast-js/database": "npm:^0.4.3"
     "@ballast-js/errors": "npm:^0.4.3"
     "@casl/ability": "npm:^7.1.1"
