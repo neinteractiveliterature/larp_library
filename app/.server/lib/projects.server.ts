@@ -3,13 +3,12 @@ import type { ProjectHeadersData } from '~/lib/projectData';
 import { findLicense, type License } from '~/lib/licenses';
 import { db as realDb, type DbOrTx, type ReadDb } from '~/.server/db';
 import { findBrandById, findBrandBySlug } from '~/.server/repositories/brands.server';
-import { countFilesOfProject, deleteFilesOfProject } from '~/.server/repositories/projectFiles.server';
+import { countFilesOfProject } from '~/.server/repositories/projectFiles.server';
 import { deleteLinksOfProject } from '~/.server/repositories/projectLinks.server';
 import { deletePromotionOfProject } from '~/.server/repositories/projectPromotions.server';
 import {
   deleteProject as deleteProjectRow,
   findProjectWithBrand,
-  findProjectWithBrandAndFiles,
   findProjectWithDetails,
   insertProject,
   updateProject as updateProjectRow,
@@ -30,7 +29,7 @@ import {
   type AppAbility,
 } from '~/.server/lib/authorization.server';
 import { loadProjectHeaders } from '~/.server/lib/projectHeaders.server';
-import { bucketName, fileStorage, keyFromFilepath, type FileStorage } from '~/.server/lib/storage.server';
+import { files as realFiles, PROJECT_FILES, type Files } from '~/.server/lib/files.server';
 
 function notFound(): never {
   throw new Response(null, { status: 404, statusText: 'Not Found' });
@@ -51,7 +50,6 @@ export type ProjectFileData = {
   filename: string;
   filesize: number;
   filetype: string | null;
-  position: number | null;
 };
 
 export type ProjectLinkData = {
@@ -83,7 +81,7 @@ export async function findProjectPage(
   db: ReadDb,
   ability: AppAbility,
   projectIdParam: string,
-  { editing = false }: { editing?: boolean } = {},
+  { editing = false, files = realFiles }: { editing?: boolean; files?: Pick<Files, 'getAttachments'> } = {},
 ): Promise<ProjectPageData> {
   const id = projectIdFromParam(projectIdParam);
 
@@ -101,19 +99,22 @@ export async function findProjectPage(
 
   const [headers] = await loadProjectHeaders(db, [id]);
   const fileSubject = projectFileSubject({ project });
+  const projectFiles =
+    (await files.getAttachments(PROJECT_FILES.recordType, [id], PROJECT_FILES.name, db, { withVariants: false })).get(
+      String(id),
+    ) ?? [];
 
   return {
     project: {
       ...headers,
       description: project.description,
       license: findLicense(project.license),
-      projectFiles: project.projectFiles.map((file) => ({
+      projectFiles: projectFiles.map((file) => ({
         id: file.id,
         url: file.url,
         filename: file.filename,
-        filesize: file.filesize,
-        filetype: file.filetype,
-        position: file.position,
+        filesize: file.byteSize,
+        filetype: file.contentType,
       })),
       projectLinks: project.projectLinks.map((link) => ({
         id: link.id,
@@ -289,31 +290,28 @@ export async function updateProject(
 export async function deleteProject(
   ability: AppAbility,
   id: unknown,
-  { db = realDb, storage = fileStorage }: { db?: DbOrTx; storage?: Pick<FileStorage, 'deleteFile'> } = {},
+  { db = realDb, files = realFiles }: { db?: DbOrTx; files?: Pick<Files, 'detachAttachments' | 'store'> } = {},
 ): Promise<void> {
   if (typeof id !== 'number' || !Number.isInteger(id)) {
     notFound();
   }
-  const project = await findProjectWithBrandAndFiles(db, id);
+  const project = await findProjectWithBrand(db, id);
   if (!project?.brand) {
     notFound();
   }
   requireAbility(ability, 'delete', projectSubject(project));
 
-  await db.transaction(async (tx) => {
+  const keys = await db.transaction(async (tx) => {
     await removeAllTagsFromProject(tx, id);
     await deletePromotionOfProject(tx, id);
-    await deleteFilesOfProject(tx, id);
+    const fileKeys = await files.detachAttachments(PROJECT_FILES.recordType, id, tx);
     await deleteLinksOfProject(tx, id);
     await deleteProjectRow(tx, id);
+    return fileKeys;
   });
 
-  // The files are gone from the database; take them out of storage too, and if that fails for one, say so but go on
-  for (const file of project.projectFiles) {
-    try {
-      await storage.deleteFile(keyFromFilepath(file.filepath, bucketName()));
-    } catch (error) {
-      console.error(`Could not delete ${file.filepath} from storage`, error);
-    }
+  // The files are gone from the database; take them out of storage too (a failure to is logged, and the rest still go)
+  for (const key of keys) {
+    await files.store.delete(key);
   }
 }

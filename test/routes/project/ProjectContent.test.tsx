@@ -158,7 +158,7 @@ describe('project files', () => {
     vi.restoreAllMocks();
   });
 
-  const file = (filename: string, position: number) => buildFile({ id: position, filename, position, filesize: 1024 });
+  const file = (filename: string, position: number) => buildFile({ id: position, filename, filesize: 1024 });
 
   it('lists the files in order', async () => {
     renderContentPage(buildProject({ projectFiles: [file('a.pdf', 1), file('b.pdf', 2)] }));
@@ -212,37 +212,37 @@ describe('project files', () => {
   });
 
   /**
-   * Answers the upload route as the server would: where to send a file, and (once it's been sent) recording it on the
-   * project. Returns what was asked of it.
+   * Answers the upload route as the server would: where to send a file (a request with no `intent`), and (once it's been
+   * sent) adding it to the project (`intent: 'complete'`). Returns what was asked of it.
    */
   function serveUploads(server: FakeServer, { refuse }: { refuse?: 'request' | 'complete' } = {}) {
     const asked: Record<string, unknown>[] = [];
+    const named = new Map<number, string>();
     mockFetch((url, init) => {
       expect(url.pathname).toEqual('/brands/acme/projects/7-the-big-larp/uploads');
       const body = JSON.parse(String(init?.body));
       asked.push(body);
+      const step = body.intent === 'complete' ? 'complete' : 'request';
 
-      if (refuse === body.intent) {
-        return {
-          status: 422,
-          body: { errors: ['Attaching files is only allowed for projects that specify a license'] },
-        };
+      if (refuse === step) {
+        const message = 'Attaching files is only allowed for projects that specify a license';
+        return { status: 422, body: { error: message, errors: [message] } };
       }
-      if (body.intent === 'request') {
+      if (step === 'request') {
+        const blobId = named.size + 1;
+        named.set(blobId, body.filename);
         return {
           body: {
-            upload: {
-              uploadUrl: `https://storage.example.com/put/${body.filename}`,
-              headers: { 'Content-Type': body.filetype ?? 'application/octet-stream' },
-              key: `uploads/1-abc/${body.filename}`,
-            },
+            blobId,
+            uploadUrl: `https://storage.example.com/put/${body.filename}`,
+            headers: { 'Content-Type': body.contentType || 'application/octet-stream' },
           },
         };
       }
       const position = server.project.projectFiles.length + 1;
       server.project = {
         ...server.project,
-        projectFiles: [...server.project.projectFiles, buildFile({ id: position, filename: body.filename, position })],
+        projectFiles: [...server.project.projectFiles, buildFile({ id: position, filename: named.get(body.blobId) })],
       };
       return { body: { done: true } };
     });
@@ -260,8 +260,8 @@ describe('project files', () => {
     expect(await screen.findByRole('link', { name: /My File\.pdf/ })).toBeInTheDocument();
     // it asked where to send the file, sent it there with the headers it was told to, and then said it was done
     expect(asked).toEqual([
-      { intent: 'request', filename: 'My File.pdf', filetype: 'application/pdf' },
-      { intent: 'complete', key: 'uploads/1-abc/My File.pdf', filename: 'My File.pdf', filetype: 'application/pdf' },
+      { filename: 'My File.pdf', contentType: 'application/pdf', byteSize: 5 },
+      { intent: 'complete', blobId: 1 },
     ]);
     const [put] = FakeXMLHttpRequest.requests;
     expect(put).toMatchObject({
@@ -284,11 +284,11 @@ describe('project files', () => {
     ]);
 
     expect(await screen.findByRole('link', { name: /two\.txt/ })).toBeInTheDocument();
-    expect(asked.map((body) => `${body.intent} ${body.filename}`)).toEqual([
+    expect(asked.map((body) => body.intent ?? `request ${body.filename}`)).toEqual([
       'request one.txt',
-      'complete one.txt',
+      'complete',
       'request two.txt',
-      'complete two.txt',
+      'complete',
     ]);
     expect(FakeXMLHttpRequest.requests.map((request) => request.url)).toEqual([
       'https://storage.example.com/put/one.txt',
@@ -321,11 +321,11 @@ describe('project files', () => {
 
     await user.upload(await screen.findByLabelText('Upload files'), new File(['x'], 'nope.txt'));
 
-    expect(await screen.findByText('Storage refused the file (403)')).toBeInTheDocument();
+    expect(await screen.findByText('The upload failed')).toBeInTheDocument();
     expect(screen.getByLabelText('Upload files')).not.toBeDisabled();
     expect(within(screen.getByRole('progressbar')).getByText('0% Complete')).toBeInTheDocument();
     // the file never arrived, so the server was never told it was done
-    expect(asked.map((body) => body.intent)).toEqual(['request']);
+    expect(asked.map((body) => body.intent ?? 'request')).toEqual(['request']);
     consoleError.mockRestore();
   });
 
@@ -398,18 +398,14 @@ describe('reordering by dragging', () => {
     vi.restoreAllMocks();
   });
 
-  /** What the server does for a move: puts the item at its new place and renumbers the others */
-  function applyMove<T extends { id: number; position: number | null }>(
-    items: T[],
-    id: number,
-    destinationIndex: number,
-  ) {
+  /** What the server does for a move: puts the item at its new place and renumbers the others (the ones that are numbered) */
+  function applyMove<T extends { id: number }>(items: T[], id: number, destinationIndex: number) {
     const ordered = moveItem(
       items,
       items.findIndex((item) => item.id === id),
       destinationIndex,
     );
-    return ordered.map((item, index) => ({ ...item, position: index + 1 }));
+    return ordered.map((item, index) => ('position' in item ? { ...item, position: index + 1 } : item));
   }
 
   it('moves a link with the keyboard', async () => {
@@ -474,7 +470,7 @@ describe('reordering by dragging', () => {
 
   it('moves a file with the keyboard', async () => {
     const user = userEvent.setup();
-    const file = (id: number, filename: string) => buildFile({ id, filename, position: id, filesize: 1024 });
+    const file = (id: number, filename: string) => buildFile({ id, filename, filesize: 1024 });
     const server = renderContentPage(
       buildProject({ projectFiles: [file(1, 'a.pdf'), file(2, 'b.pdf'), file(3, 'c.pdf')] }),
       (body, state) => {
