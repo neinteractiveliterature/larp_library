@@ -22,6 +22,13 @@
       "when": 1793554473918,
       "tag": "0002_timestamp_defaults",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797529426761,
+      "tag": "0003_attachments",
+      "breakpoints": true
     }
   ]
 }

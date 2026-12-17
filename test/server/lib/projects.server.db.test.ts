@@ -1,8 +1,9 @@
 // @vitest-environment node
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import {
-  projectFiles,
+  attachments,
+  blobs,
   projectLinks,
   projectPromotions,
   projects,
@@ -12,6 +13,7 @@ import {
 } from '~/.server/db/schema';
 import { addMember, createBrand, createProject, createUser, responseStatus } from '../support/factories';
 import { db, resetDb, rollbackDb, setupDb, stubDbTransactions, teardownDb } from '../support/db';
+import { attachProjectFile, testFiles } from '../support/files';
 import { buildAbility, loadAbility } from '~/.server/lib/authorization.server';
 import {
   createProject as createProjectInDb,
@@ -45,8 +47,6 @@ describe('projects', () => {
   beforeEach(resetDb);
   afterEach(rollbackDb);
 
-  const fakeStorage = () => ({ deleteFile: vi.fn().mockResolvedValue(undefined) });
-
   describe('a project’s page', () => {
     it('has everything the page shows, in order, with the license looked up', async () => {
       const brand = await createBrand({ name: 'Cool Games', slug: 'cool-games' });
@@ -59,18 +59,15 @@ describe('projects', () => {
         maxPlayers: 8,
         publicationYear: 2024,
       });
-      await db.insert(projectFiles).values([
-        { projectId: project.id, url: 'u2', filename: 'second.pdf', filesize: 20, filepath: 'uploads/2', position: 2 },
-        { projectId: project.id, url: 'u1', filename: 'first.pdf', filesize: 10, filepath: 'uploads/1', position: 1 },
-        {
-          projectId: project.id,
-          url: 'u3',
-          filename: 'legacy.pdf',
-          filesize: 30,
-          filepath: 'uploads/3',
-          position: null,
-        },
-      ]);
+      const { files, store } = testFiles();
+      await attachProjectFile(store, project.id, { filename: 'second.pdf', filesize: 20, position: 2 });
+      await attachProjectFile(store, project.id, { filename: 'first.pdf', filesize: 10, position: 1 });
+      await attachProjectFile(store, project.id, {
+        filename: 'third.pdf',
+        filesize: 30,
+        position: 3,
+        filetype: 'application/zip',
+      });
       await db.insert(projectLinks).values([
         { projectId: project.id, url: 'https://b.example.com', title: 'B', position: 2 },
         { projectId: project.id, url: 'https://a.example.com', title: 'A', position: 1, icon: 'github' },
@@ -79,7 +76,7 @@ describe('projects', () => {
       const [tag] = await db.insert(tags).values({ name: 'heist', tagCategoryId: category.id }).returning();
       await db.insert(projectsTags).values({ projectId: project.id, tagId: tag.id });
 
-      const { project: page } = await findProjectPage(db, buildAbility(null), `${project.id}-big-heist`);
+      const { project: page } = await findProjectPage(db, buildAbility(null), `${project.id}-big-heist`, { files });
 
       expect(page).toMatchObject({
         id: project.id,
@@ -91,7 +88,7 @@ describe('projects', () => {
         brand: { name: 'Cool Games', slug: 'cool-games' },
         license: { id: 'cc40_by', name: 'Creative Commons Attribution 4.0 International' },
       });
-      expect(page.projectFiles.map((file) => file.filename)).toEqual(['first.pdf', 'second.pdf', 'legacy.pdf']);
+      expect(page.projectFiles.map((file) => file.filename)).toEqual(['first.pdf', 'second.pdf', 'third.pdf']);
       expect(page.projectLinks.map((link) => [link.title, link.icon])).toEqual([
         ['A', 'github'],
         ['B', null],
@@ -366,9 +363,7 @@ describe('projects', () => {
 
     it('will not take the license off a project that has files', async () => {
       const { project, ability } = await setup();
-      await db
-        .insert(projectFiles)
-        .values({ projectId: project.id, url: 'u', filename: 'f.pdf', filesize: 1, filepath: 'uploads/f' });
+      await attachProjectFile(testFiles().store, project.id, { filename: 'f.pdf' });
 
       expect(await updateProject(ability, project.id, { licenseId: null }, { db })).toEqual({
         ok: false,
@@ -423,66 +418,37 @@ describe('projects', () => {
       await db
         .insert(projectLinks)
         .values({ projectId: project.id, url: 'https://a.example.com', title: 'A', position: 1 });
-      await db.insert(projectFiles).values([
-        { projectId: project.id, url: 'u1', filename: 'a.pdf', filesize: 1, filepath: 'uploads/1-a/a.pdf' },
-        // files recorded before keys were stored plainly have the bucket in front
-        {
-          projectId: project.id,
-          url: 'u2',
-          filename: 'b.pdf',
-          filesize: 1,
-          filepath: '/test-bucket/uploads/2-b/b.pdf',
-        },
-        { projectId: other.id, url: 'u3', filename: 'c.pdf', filesize: 1, filepath: 'uploads/3-c/c.pdf' },
-      ]);
-      const storage = fakeStorage();
+      const { files, store } = testFiles();
+      await attachProjectFile(store, project.id, { filename: 'a.pdf', key: 'uploads/1-a/a.pdf' });
+      await attachProjectFile(store, project.id, { filename: 'b.pdf', key: 'uploads/2-b/b.pdf', position: 1 });
+      await attachProjectFile(store, other.id, { filename: 'c.pdf', key: 'uploads/3-c/c.pdf' });
 
-      await deleteProject(await loadAbility(member, {}, db), project.id, { db, storage });
+      await deleteProject(await loadAbility(member, {}, db), project.id, { db, files });
 
       expect((await db.select().from(projects)).map((p) => p.id)).toEqual([other.id]);
       expect(await db.$count(projectPromotions)).toEqual(0);
       expect(await db.$count(projectLinks)).toEqual(0);
-      expect((await db.select().from(projectFiles)).map((f) => f.filename)).toEqual(['c.pdf']);
+      expect((await db.select().from(blobs)).map((b) => b.filename)).toEqual(['c.pdf']);
+      expect(await db.$count(attachments)).toEqual(1);
       expect(await db.select().from(projectsTags)).toEqual([{ projectId: other.id, tagId: tag.id }]);
-      expect(storage.deleteFile.mock.calls.map(([key]) => key).sort()).toEqual([
-        'uploads/1-a/a.pdf',
-        'uploads/2-b/b.pdf',
-      ]);
-    });
-
-    it('still deletes the project when a file cannot be removed from storage', async () => {
-      const brand = await createBrand();
-      const project = await createProject(brand.id);
-      await db
-        .insert(projectFiles)
-        .values({ projectId: project.id, url: 'u', filename: 'a.pdf', filesize: 1, filepath: 'uploads/a' });
-      const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
-
-      await deleteProject(buildAbility({ id: 1, admin: true }), project.id, {
-        db,
-        storage: { deleteFile: vi.fn().mockRejectedValue(new Error('S3 down')) },
-      });
-
-      expect(await db.$count(projects)).toEqual(0);
-      expect(errorLog).toHaveBeenCalled();
-      errorLog.mockRestore();
+      expect([...store.objects.keys()]).toEqual(['uploads/3-c/c.pdf']);
     });
 
     it('is forbidden to outsiders and visitors, and 404s for a project that does not exist', async () => {
       const brand = await createBrand();
       const project = await createProject(brand.id);
       const outsider = await createUser();
-      const storage = fakeStorage();
+      const { files, store } = testFiles();
 
       expect(
-        await responseStatus(deleteProject(await loadAbility(outsider, {}, db), project.id, { db, storage })),
+        await responseStatus(deleteProject(await loadAbility(outsider, {}, db), project.id, { db, files })),
       ).toEqual(403);
-      expect(await responseStatus(deleteProject(buildAbility(null), project.id, { db, storage }))).toEqual(403);
-      expect(
-        await responseStatus(deleteProject(buildAbility({ id: 1, admin: true }), 999999, { db, storage })),
-      ).toEqual(404);
+      expect(await responseStatus(deleteProject(buildAbility(null), project.id, { db, files }))).toEqual(403);
+      expect(await responseStatus(deleteProject(buildAbility({ id: 1, admin: true }), 999999, { db, files }))).toEqual(
+        404,
+      );
       expect(await db.$count(projects)).toEqual(1);
-      expect(storage.deleteFile).not.toHaveBeenCalled();
+      expect(store.objects.size).toEqual(0);
     });
   });
 });

@@ -1,3 +1,4 @@
+import { directUpload } from '@ballast-js/attachments/client';
 import React, { useState, type JSX } from 'react';
 import { LoadingIndicator } from '@neinteractiveliterature/litform';
 import { useRevalidator } from 'react-router';
@@ -5,59 +6,18 @@ import { generateProjectUploadActionPath } from '~/lib/URLGenerators';
 
 export type S3UploadProps = { project: Parameters<typeof generateProjectUploadActionPath>[0] };
 
-/** What came back from the server's upload route: JSON with either what was asked for or `errors` saying what's wrong */
-async function postJson(path: string, body: unknown): Promise<Record<string, unknown>> {
+/** Tells the server a file's bytes have reached storage, so it's added to the project */
+async function completeUpload(path: string, blobId: number) {
   const response = await fetch(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ intent: 'complete', blobId }),
   });
   if (!response.ok) {
     const failure = await response.json().catch(() => ({}));
     const errors: unknown = failure.errors;
     throw new Error(Array.isArray(errors) ? errors.join('; ') : `The server refused the upload (${response.status})`);
   }
-  return response.json();
-}
-
-type UploadTarget = { uploadUrl: string; headers: Record<string, string>; key: string };
-
-function isUploadTarget(value: unknown): value is UploadTarget {
-  return (
-    typeof value === 'object' &&
-    value != null &&
-    'uploadUrl' in value &&
-    typeof value.uploadUrl === 'string' &&
-    'key' in value &&
-    typeof value.key === 'string' &&
-    'headers' in value &&
-    typeof value.headers === 'object'
-  );
-}
-
-/** Sends a file's bytes to storage with a PUT, reporting progress (which `fetch` can't do for an upload) */
-function putFile(target: UploadTarget, file: File, onProgress: (percent: number) => void): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const request = new XMLHttpRequest();
-    request.open('PUT', target.uploadUrl);
-    for (const [name, value] of Object.entries(target.headers)) {
-      request.setRequestHeader(name, value);
-    }
-    request.upload.onprogress = (event) => {
-      if (event.lengthComputable) {
-        onProgress(Math.round((event.loaded / event.total) * 100));
-      }
-    };
-    request.onload = () => {
-      if (request.status >= 200 && request.status < 300) {
-        resolve();
-      } else {
-        reject(new Error(`Storage refused the file (${request.status})`));
-      }
-    };
-    request.onerror = () => reject(new Error('The upload failed. Check your connection and try again.'));
-    request.send(file);
-  });
 }
 
 function S3Upload({ project }: S3UploadProps): JSX.Element {
@@ -72,14 +32,12 @@ function S3Upload({ project }: S3UploadProps): JSX.Element {
   const uploadFile = async (file: File) => {
     setMessage(`Uploading ${file.name}...`);
     setProgressPercent(0);
-    const filetype = file.type || null;
 
-    const { upload } = await postJson(uploadPath, { intent: 'request', filename: file.name, filetype });
-    if (!isUploadTarget(upload)) {
-      throw new Error('The server did not say where to send the file');
-    }
-    await putFile(upload, file, setProgressPercent);
-    await postJson(uploadPath, { intent: 'complete', key: upload.key, filename: file.name, filetype });
+    const blobId = await directUpload(file, {
+      endpoint: uploadPath,
+      onProgress: (fraction) => setProgressPercent(Math.round(fraction * 100)),
+    });
+    await completeUpload(uploadPath, blobId);
 
     // the file isn't a form submission (its bytes went straight to storage), so tell the page to reload its project to
     // show it

@@ -65,10 +65,7 @@ describe('ProjectPage', () => {
   it('separates downloads from links, in the order the loader gave them', async () => {
     renderProjectPage(
       asVisitor({
-        projectFiles: [
-          buildFile({ filename: 'first.pdf', position: 1 }),
-          buildFile({ filename: 'second.pdf', position: 2 }),
-        ],
+        projectFiles: [buildFile({ filename: 'first.pdf' }), buildFile({ filename: 'second.pdf' })],
         projectLinks: [buildLink({ title: 'Link A', position: 1 }), buildLink({ title: 'Link B', position: 2 })],
       }),
     );

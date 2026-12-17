@@ -1,3 +1,4 @@
+import { attachmentTables } from '@ballast-js/attachments/drizzle';
 import { relations, sql } from 'drizzle-orm';
 import {
   boolean,
@@ -224,6 +225,8 @@ export const projectsTags = pgTable(
   ],
 );
 
+// Superseded by attachments: the downloads of a project are now its `files` attachment. This table is only read by the backfill
+// that copies it over (~/.server/lib/backfills), and is dropped once every environment has been through that.
 export const projectFiles = pgTable(
   'project_files',
   {
@@ -242,6 +245,12 @@ export const projectFiles = pgTable(
     uniqueIndex('index_project_files_on_filepath').on(table.filepath),
     index('index_project_files_on_project_id').on(table.projectId),
   ],
+);
+
+// Files attached to records (see ~/.server/lib/files.server): a project's downloads are the `files` attachment of a project.
+// Whoever uploaded a blob is kept while they exist; deleting the user just forgets who did.
+export const { blobs, attachments, blobVariants } = attachmentTables(
+  integer().references(() => users.id, { onDelete: 'set null' }),
 );
 
 export const projectLinks = pgTable(

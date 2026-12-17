@@ -13,7 +13,6 @@ export function buildFile(overrides: Partial<ProjectFileData> = {}): ProjectFile
     filename: `file-${id}.pdf`,
     filesize: 2048,
     filetype: 'application/pdf',
-    position: 1,
     ...overrides,
   };
 }

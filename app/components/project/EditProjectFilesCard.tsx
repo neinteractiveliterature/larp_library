@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, type JSX } from 'react';
+import React, { useCallback, type JSX } from 'react';
 import { useArrayBasicSortableHandlers, useConfirm, useMatchWidthStyle } from '@neinteractiveliterature/litform';
 import { DndContext, DragOverlay } from '@dnd-kit/core';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
@@ -92,12 +92,8 @@ export type EditProjectFilesCardProps = {
 function EditProjectFilesCard({ project }: EditProjectFilesCardProps): JSX.Element {
   const action = generateProjectContentActionPath(project);
   const [moveFetcher, submitMove] = useProjectContentFetcher(action);
-  const filesByPosition = useMemo(
-    () => [...project.projectFiles].sort((a, b) => (a.position ?? Infinity) - (b.position ?? Infinity) || a.id - b.id),
-    [project.projectFiles],
-  );
-  // while a move is being saved, show the files where they're going to end up
-  const sortedFiles = useOptimisticMove(filesByPosition, moveFetcher, 'moveFile');
+  // while a move is being saved, show the files where they're going to end up (the project gives them in the order they're shown)
+  const sortedFiles = useOptimisticMove(project.projectFiles, moveFetcher, 'moveFile');
   const moveFile = useCallback(
     (dragIndex: number, hoverIndex: number) => {
       submitMove({ intent: 'moveFile', id: sortedFiles[dragIndex].id, destinationIndex: hoverIndex });

@@ -15,18 +15,12 @@ export async function findProjectWithBrand(db: ReadDb, id: number) {
   return db.query.projects.findFirst({ where: eq(projects.id, id), with: { brand: true } });
 }
 
-/** A project with its brand and files (for deleting it, which has to delete the files too) */
-export async function findProjectWithBrandAndFiles(db: ReadDb, id: number) {
-  return db.query.projects.findFirst({ where: eq(projects.id, id), with: { brand: true, projectFiles: true } });
-}
-
-/** A project with its brand, and its files and links in the order they're shown */
+/** A project with its brand, and its links in the order they're shown */
 export async function findProjectWithDetails(db: ReadDb, id: number) {
   return db.query.projects.findFirst({
     where: eq(projects.id, id),
     with: {
       brand: true,
-      projectFiles: { orderBy: sql`position nulls last, id` },
       projectLinks: { orderBy: [asc(projectLinks.position), asc(projectLinks.id)] },
     },
   });
