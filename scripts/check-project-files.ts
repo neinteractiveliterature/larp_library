@@ -96,7 +96,8 @@ async function main() {
       problem(`row ${row.id}: url ${JSON.stringify(row.url)} isn't a URL`);
       continue;
     }
-    if (urlPath !== key && urlPath !== `${bucket}/${key}`) {
+    // (virtual-hosted URLs have just the key in their path; path-style ones have the bucket name in front of it)
+    if (urlPath !== key && !urlPath.endsWith(`/${key}`)) {
       problem(`row ${row.id}: url ${JSON.stringify(row.url)} points somewhere other than key ${JSON.stringify(key)}`);
     }
   }
