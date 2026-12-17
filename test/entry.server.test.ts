@@ -3,7 +3,13 @@ import * as Sentry from '@sentry/react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { handleError } from '~/entry.server';
 
-vi.mock('@sentry/react-router', () => ({ init: vi.fn(), captureException: vi.fn(), flush: vi.fn() }));
+// The rest of the SDK stays real, as tracing sets itself up from it when the entry module loads
+vi.mock('@sentry/react-router', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@sentry/react-router')>()),
+  init: vi.fn(),
+  captureException: vi.fn(),
+  flush: vi.fn(),
+}));
 
 describe('handleError', () => {
   afterEach(() => vi.clearAllMocks());
