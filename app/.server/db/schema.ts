@@ -225,28 +225,6 @@ export const projectsTags = pgTable(
   ],
 );
 
-// Superseded by attachments: the downloads of a project are now its `files` attachment. This table is only read by the backfill
-// that copies it over (~/.server/lib/backfills), and is dropped once every environment has been through that.
-export const projectFiles = pgTable(
-  'project_files',
-  {
-    id: serial().primaryKey(),
-    projectId: integer().references(() => projects.id),
-    url: varchar().notNull(),
-    filename: varchar().notNull(),
-    filetype: varchar(),
-    filesize: integer().notNull(),
-    filepath: varchar().notNull(),
-    uploaderId: integer().references(() => users.id),
-    ...timestamps,
-    position: integer(),
-  },
-  (table) => [
-    uniqueIndex('index_project_files_on_filepath').on(table.filepath),
-    index('index_project_files_on_project_id').on(table.projectId),
-  ],
-);
-
 // Files attached to records (see ~/.server/lib/files.server): a project's downloads are the `files` attachment of a project.
 // Whoever uploaded a blob is kept while they exist; deleting the user just forgets who did.
 export const { blobs, attachments, blobVariants } = attachmentTables(
@@ -321,7 +299,6 @@ export const tagsRelations = relations(tags, ({ one, many }) => ({
 
 export const projectsRelations = relations(projects, ({ one, many }) => ({
   brand: one(brands, { fields: [projects.brandId], references: [brands.id] }),
-  projectFiles: many(projectFiles),
   projectLinks: many(projectLinks),
   projectPromotion: one(projectPromotions),
   projectsTags: many(projectsTags),
@@ -330,11 +307,6 @@ export const projectsRelations = relations(projects, ({ one, many }) => ({
 export const projectsTagsRelations = relations(projectsTags, ({ one }) => ({
   project: one(projects, { fields: [projectsTags.projectId], references: [projects.id] }),
   tag: one(tags, { fields: [projectsTags.tagId], references: [tags.id] }),
-}));
-
-export const projectFilesRelations = relations(projectFiles, ({ one }) => ({
-  project: one(projects, { fields: [projectFiles.projectId], references: [projects.id] }),
-  uploader: one(users, { fields: [projectFiles.uploaderId], references: [users.id] }),
 }));
 
 export const projectLinksRelations = relations(projectLinks, ({ one }) => ({

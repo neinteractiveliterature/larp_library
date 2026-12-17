@@ -6,12 +6,8 @@ Files attached to projects use [`@ballast-js/attachments`](https://github.com/ba
 - `app/.server/lib/projectFiles.server.ts` holds the permission checks around upload, delete and reorder.
 - Files are public-read and download under their own name (`Content-Disposition: attachment`), as before.
 
-## Moving off `project_files`
+## History
 
-The old `project_files` table is kept for now, only so it can be copied:
+Files used to live in a `project_files` table, with their own upload code. They were copied into blobs and attachments by a backfill when this moved onto the package (objects kept their keys, so nothing in S3 moved), and the table has since been dropped.
 
-1. **First deploy** adds `blobs`, `attachments` and `blob_variants`; the migrator then runs the `project-files` backfill (`app/.server/lib/backfills.ts`). It only reads and writes the database: the objects keep their keys, so nothing in S3 moves. It is safe to run again, and it reports rows it can't carry over rather than stopping.
-2. **Before that deploy**, check the production data with `scripts/check-project-files.ts` (see the comment at its top). Add `--head` to confirm each key exists in the bucket at the recorded size.
-3. **Second deploy** (a later PR) drops `project_files`, its relations and the backfill, once the first has been confirmed working.
-
-Public URLs of old files change from `https://<bucket>.s3.amazonaws.com/<key>` to `https://<bucket>.s3.<region>.amazonaws.com/<key>`; both address the same object.
+Public URLs of files uploaded before that change are `https://<bucket>.s3.amazonaws.com/<key>` (or path-style); new ones use `https://<bucket>.s3.<region>.amazonaws.com/<key>`. Both address the same object.

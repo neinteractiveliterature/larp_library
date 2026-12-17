@@ -29,6 +29,13 @@
       "when": 1797529426761,
       "tag": "0003_attachments",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797530424437,
+      "tag": "0004_drop_project_files",
+      "breakpoints": true
     }
   ]
 }
