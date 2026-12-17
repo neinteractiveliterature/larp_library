@@ -557,9 +557,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/errors@npm:0.4.3"
+"@ballast-js/errors@npm:^0.5.0":
+  version: 0.5.1
+  resolution: "@ballast-js/errors@npm:0.5.1"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -568,7 +568,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10/4a4642937d6c5dbe7949194fed3f8729900fe4064920b92dff29f87fdf39e07890d5aa7314dc5f8f27d71fb9f299a3d7e7cfb0fd4ab9f5145598193da56ae247
+  checksum: 10/9cf6665fe530ffd07277040c5bd245898fc9610c2070da147fdbba0e1823655b001e9762a47bdc043af48da13acbc55bf022a00570683417c72fa92a4b6f6e5b
   languageName: node
   linkType: hard
 
@@ -7660,7 +7660,7 @@ __metadata:
     "@ballast-js/attachments": "npm:^0.4.3"
     "@ballast-js/config": "npm:^0.4.3"
     "@ballast-js/database": "npm:^0.4.3"
-    "@ballast-js/errors": "npm:^0.4.3"
+    "@ballast-js/errors": "npm:^0.5.0"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
     "@dnd-kit/core": "npm:6.3.1"
