@@ -595,8 +595,8 @@ __metadata:
   linkType: hard
 
 "@ballast-js/errors@npm:^0.6.0":
-  version: 0.6.0
-  resolution: "@ballast-js/errors@npm:0.6.0"
+  version: 0.6.1
+  resolution: "@ballast-js/errors@npm:0.6.1"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -605,7 +605,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10/070f402e6a31756e9dbaadc9d78d4e28c5f62b50dbf2fe57ada3e263244264b5b7c5d783c3c0f739f6e63cd833b973d218e41b40c2ac038e713facf2850cfe15
+  checksum: 10/2eae8f9e6b926ef0fa8a16efb6ca94429933df0faeba0e2f7ec4be37a2d2382bd20617c8711059c38b409b29f324e1fc6b997f3a54ce8a20a566c03c066496b0
   languageName: node
   linkType: hard
 
