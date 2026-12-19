@@ -506,7 +506,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/app@npm:^0.6.0":
+"@ballast-js/app@npm:^0.6.1":
   version: 0.6.1
   resolution: "@ballast-js/app@npm:0.6.1"
   dependencies:
@@ -543,7 +543,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/attachments@npm:^0.6.0":
+"@ballast-js/attachments@npm:^0.6.1":
   version: 0.6.1
   resolution: "@ballast-js/attachments@npm:0.6.1"
   dependencies:
@@ -567,7 +567,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/config@npm:^0.6.0":
+"@ballast-js/config@npm:^0.6.1":
   version: 0.6.1
   resolution: "@ballast-js/config@npm:0.6.1"
   peerDependencies:
@@ -580,7 +580,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/database@npm:^0.6.0, @ballast-js/database@npm:^0.6.1":
+"@ballast-js/database@npm:^0.6.1":
   version: 0.6.1
   resolution: "@ballast-js/database@npm:0.6.1"
   peerDependencies:
@@ -594,7 +594,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.6.0":
+"@ballast-js/errors@npm:^0.6.1":
   version: 0.6.1
   resolution: "@ballast-js/errors@npm:0.6.1"
   peerDependencies:
@@ -7721,11 +7721,11 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3.1161.0"
     "@aws-sdk/client-sesv2": "npm:^3.1161.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
-    "@ballast-js/app": "npm:^0.6.0"
-    "@ballast-js/attachments": "npm:^0.6.0"
-    "@ballast-js/config": "npm:^0.6.0"
-    "@ballast-js/database": "npm:^0.6.0"
-    "@ballast-js/errors": "npm:^0.6.0"
+    "@ballast-js/app": "npm:^0.6.1"
+    "@ballast-js/attachments": "npm:^0.6.1"
+    "@ballast-js/config": "npm:^0.6.1"
+    "@ballast-js/database": "npm:^0.6.1"
+    "@ballast-js/errors": "npm:^0.6.1"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
     "@dnd-kit/core": "npm:6.3.1"
