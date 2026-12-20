@@ -3081,8 +3081,8 @@ __metadata:
   linkType: hard
 
 "@sentry/cli@npm:^4.8.0":
-  version: 4.8.0
-  resolution: "@sentry/cli@npm:4.8.0"
+  version: 4.9.0
+  resolution: "@sentry/cli@npm:4.9.0"
   dependencies:
     "@sentry/cli-sqlite-wasm": "npm:0.8.59"
   dependenciesMeta:
@@ -3091,7 +3091,7 @@ __metadata:
   bin:
     sentry: dist/bin.cjs
     sentry-cli: dist/bin.cjs
-  checksum: 10/e64fcd0777693880b5f4b52dc839dd22410c6253192a9f26551d6665bfe49278589437d40f99cbc6b92c0639acaf7375a528cdec1d6092dba49c932ff4b67743
+  checksum: 10/4b1630f327e252c55ce4b297f090293ecbeb474cf5d6c25f700e3023143c9b92ec7b2722807349c1030a2bf776a1dececebd6987f792c91ab63b754b0409cadb
   languageName: node
   linkType: hard
 
