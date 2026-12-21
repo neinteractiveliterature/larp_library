@@ -34,7 +34,9 @@ The code is under `app/`:
 - `.server/` is the server-only code. React Router fails the build if anything the browser loads imports from a `.server` folder:
   - `db/` is the Drizzle schema and client.
   - `repositories/` has one file per table, with the queries and writes for it. They return rows and know nothing about who is
-    asking or what the page needs.
+    asking or what the page needs. The `repositories/no-queries-outside` lint rule (`lint/repositories-plugin.js`) keeps queries
+    there: other app code can't call `db`, `dbOrTx`, `tx` or `realDb` to build one. It goes by those names, so give a database
+    handle one of them.
   - `lib/` is what the loaders and actions call: it checks authorization and input, calls the repositories, sends email and uses
     file storage, and shapes the result into what a page shows.
   - `emails/` and `handlers/` (the migrator Lambda) are what they sound like.
