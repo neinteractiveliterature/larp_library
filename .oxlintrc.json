@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react"],
+  "jsPlugins": ["./lint/repositories-plugin.js"],
   "categories": {
     "correctness": "off"
   },
@@ -108,6 +109,14 @@
     "typescript/triple-slash-reference": "error"
   },
   "overrides": [
+    {
+      "files": ["app/**"],
+      "rules": { "repositories/no-queries-outside": "error" }
+    },
+    {
+      "files": ["app/.server/repositories/**", "app/.server/db/**"],
+      "rules": { "repositories/no-queries-outside": "off" }
+    },
     {
       "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
