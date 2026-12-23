@@ -1,10 +1,10 @@
 // @vitest-environment node
+import { renderEmail } from '@ballast-js/mail/react-email';
 import { describe, expect, it, vi } from 'vitest';
-import { renderEmail } from '~/.server/emails/render';
-import { sendTemplatedMail } from '~/.server/emails/send';
 import { BrandApproved } from '~/.server/emails/templates/BrandApproved.server';
 import { BrandMembershipInvitation } from '~/.server/emails/templates/BrandMembershipInvitation.server';
 import { BrandPending } from '~/.server/emails/templates/BrandPending.server';
+import { sendBrandApprovedEmail } from '~/.server/lib/brandMail.server';
 
 describe('BrandPending', () => {
   it('names the brand and its creator and links to the review page', async () => {
@@ -62,20 +62,19 @@ describe('BrandMembershipInvitation', () => {
   });
 });
 
-describe('sendTemplatedMail', () => {
+describe('sendBrandApprovedEmail', () => {
   it('sends the rendered html and text from the Larp Library address', async () => {
     const sendMail = vi.fn().mockResolvedValue(undefined);
-    await sendTemplatedMail({
-      transport: { sendMail },
-      to: 'a@example.com',
-      subject: 'Subject',
-      element: <BrandApproved brandName="Cool Games" brandUrl="https://example.com/b" />,
-    });
+    await sendBrandApprovedEmail(
+      { name: 'Cool Games', slug: 'cool-games' },
+      { name: 'Pat Smith', email: 'a@example.com' },
+      { transport: { sendMail } },
+    );
     expect(sendMail).toHaveBeenCalledWith(
       expect.objectContaining({
         from: 'Larp Library <noreply@larplibrary.org>',
-        to: 'a@example.com',
-        subject: 'Subject',
+        to: { name: 'Pat Smith', address: 'a@example.com' },
+        subject: 'Cool Games is approved on Larp Library!',
         html: expect.stringContaining('Cool Games'),
         text: expect.stringContaining('Cool Games'),
       }),
