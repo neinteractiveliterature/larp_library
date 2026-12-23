@@ -72,7 +72,9 @@ repository secrets: `AWS_OIDC_ROLE`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT
 `SENTRY_AUTH_TOKEN`. The infrastructure around it (the AWS deploy role, the database, the uploads bucket, the Cloudflare zone and
 the SES identity) is in the [neil-terraform](https://github.com/neinteractiveliterature/neil-terraform) repository.
 
-Each stage needs its SST secrets set once with `sst secret set --stage production NAME value`:
+Production's secrets are in SSM Parameter Store under `/larp-library/production/`, managed by neil-terraform (its
+`larp_library.tf`), and read at deploy time. To change one, change it there, apply, and deploy. Any other stage needs its SST
+secrets set once with `sst secret set --stage <stage> NAME value`:
 
 | Secret                                     | What it is                                                                                                                     |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
