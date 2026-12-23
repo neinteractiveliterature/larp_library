@@ -34,11 +34,26 @@ export default $config({
     // that wants another one.
     // The migrator, the permission to send mail through SES (larplibrary.org is a verified SES identity, managed in
     // neil-terraform) and Sentry come from the plugins in ballast.config.ts.
+    // Production's secrets come from neil-terraform, which writes them to SSM (its larp_library.tf). They're read at deploy
+    // time, so changing one there needs only a deploy here. Other stages have no parameters, and use `sst secret set`.
+    const fromSsm = (name: string) =>
+      aws.ssm.getParameterOutput({ name: `/larp-library/production/${name}`, withDecryption: true }).value;
+    const productionSecrets =
+      $app.stage === 'production'
+        ? {
+            BETTER_AUTH_SECRET: fromSsm('BETTER_AUTH_SECRET'),
+            DATABASE_URL: fromSsm('DATABASE_URL'),
+            INTERCODE_APP_ID: fromSsm('INTERCODE_APP_ID'),
+            INTERCODE_APP_SECRET: fromSsm('INTERCODE_APP_SECRET'),
+          }
+        : {};
+
     const { appInfra } = await import('@ballast-js/app/sst');
     const { default: config } = await import('./ballast.config');
     await appInfra({
       config,
       values: {
+        ...productionSecrets,
         INTERCODE_URL: 'https://www.neilhosting.net',
         SENTRY_DSN: sentryDsn,
         AWS_S3_BUCKET: uploadsBucket.name,
