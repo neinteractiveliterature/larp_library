@@ -39,7 +39,7 @@ The code is under `app/`:
     handle one of them.
   - `lib/` is what the loaders and actions call: it checks authorization and input, calls the repositories, sends email and uses
     file storage, and shapes the result into what a page shows.
-  - `emails/` and `handlers/` (the migrator Lambda) are what they sound like.
+  - `emails/` is what it sounds like.
 
 Server functions take what they depend on (the database, the ability, file storage, a mail transport) as arguments, so tests can
 hand them stand-ins or a test database.

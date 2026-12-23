@@ -32,10 +32,12 @@ export default $config({
     // (app/.server/envManifest.ts). Every Lambda that runs app code gets all of both: each loads the whole of
     // app/.server/env.ts, so a function given only what it "currently uses" would break the day its code reaches a module
     // that wants another one.
+    // The migrator, the permission to send mail through SES (larplibrary.org is a verified SES identity, managed in
+    // neil-terraform) and Sentry come from the plugins in ballast.config.ts.
     const { appInfra } = await import('@ballast-js/app/sst');
-    const { manifest } = await import('./app/.server/envManifest');
+    const { default: config } = await import('./ballast.config');
     await appInfra({
-      manifest,
+      config,
       values: {
         INTERCODE_URL: 'https://www.neilhosting.net',
         SENTRY_DSN: sentryDsn,
@@ -47,19 +49,19 @@ export default $config({
             ? 'https://www.larplibrary.org'
             : (process.env['APP_URL_BASE'] ?? 'http://localhost:3042'),
       },
-      sentry: { browserDsn: sentryDsn },
       // Presigning uploads, checking they arrived, deleting files
       links: [uploadsBucket],
-      // Sending the brand emails through SES (larplibrary.org is a verified SES identity, managed in neil-terraform)
-      mail: true,
       // The production RDS instance forces SSL, and Node doesn't trust RDS's CA by default. Every Lambda that talks to the
       // database gets the CA bundle copied in and pointed at by NODE_EXTRA_CA_CERTS (which Node reads at process start).
       copyFiles: [{ from: 'rds-global-bundle.pem', to: './rds-global-bundle.pem' }],
       environment: { NODE_EXTRA_CA_CERTS: '/var/task/rds-global-bundle.pem' },
-      // Runs every pending Drizzle migration before the web function is deployed
-      migrator: { handler: 'app/.server/handlers/migrate.handler' },
       web: {
         name: 'LarpLibrary',
+        // The production RDS instance is shared with other apps and caps out at 100 connections. Each concurrent
+        // container holds its own pool (see app/.server/db/index.ts), so unbounded concurrency lets a burst of traffic
+        // (a crawler, say) exhaust the database and take the other apps down with it. Beyond this, requests are
+        // throttled instead.
+        concurrency: 15,
         args: {
           buildCommand: 'yarn build',
           // Without this, files that drop out of the build linger in the bucket, and in CloudFront's routing, serving stale
@@ -82,13 +84,6 @@ export default $config({
           },
         },
         copyFiles: [{ from: 'drizzle', to: './drizzle' }],
-        transformServer(args) {
-          // The production RDS instance is shared with other apps and caps out at 100 connections. Each concurrent
-          // container holds its own pool (see app/.server/db/index.ts), so unbounded concurrency lets a burst of traffic
-          // (a crawler, say) exhaust the database and take the other apps down with it. Beyond this, requests are
-          // throttled instead.
-          args.concurrency = { reserved: 15 };
-        },
       },
     });
   },

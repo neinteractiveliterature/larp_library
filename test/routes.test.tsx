@@ -12,14 +12,15 @@ import { mockFetchJson, routeFromModule, type RouteModuleUnderTest } from './tes
 
 // routes.ts is the framework-mode route config (file paths, which the build loads lazily); here the same config is turned
 // into ordinary react-router route objects, with the modules loaded up front, so the URL → page mapping can be tested.
-// (entry.client.tsx and root.tsx aren't routes in this config: the first hydrates the page as soon as it's imported, and the
-// second sets up the server's authentication.)
+// (The entry files and root.tsx aren't routes in this config: entry.client.tsx hydrates the page as soon as it's imported,
+// entry.server.tsx is server code, and root.tsx sets up the server's authentication.)
 const globbedModules = import.meta.glob<RouteModuleUnderTest>(
   [
     '/app/**/*.{ts,tsx}',
     '!/app/**/*.generated.ts',
     '!/app/entry.client.tsx',
     '!/app/root.tsx',
+    '!/app/entry.server.tsx',
     '!/app/.server/**',
     '!/app/routes/auth/**',
   ],
