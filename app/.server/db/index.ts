@@ -1,11 +1,6 @@
-import {
-  PG_UTC_OPTIONS,
-  type DbOrTx as BallastDbOrTx,
-  type ReadDb as BallastReadDb,
-  type Tx as BallastTx,
-} from '@ballast-js/database';
+import { type DbOrTx as BallastDbOrTx, type ReadDb as BallastReadDb, type Tx as BallastTx } from '@ballast-js/database';
+import { createPool } from '@ballast-js/database/pool';
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { Pool } from 'pg';
 import { env } from '~/.server/env';
 import * as schema from '~/.server/db/schema';
 
@@ -15,14 +10,10 @@ import * as schema from '~/.server/db/schema';
 // shared with other apps and has only 100 connections in total (see the reserved concurrency in sst.config.ts).
 // pg.Pool connects lazily, so constructing this at import time is safe.
 //
-// Every session runs in UTC. The `timestamp` (without time zone) columns store a naive wall-clock value in the
+// createPool runs every session in UTC. The `timestamp` (without time zone) columns store a naive wall-clock value in the
 // session's timezone, while node-postgres always parses them back as UTC. Rails wrote them as UTC, so pinning the
 // session keeps them from shifting by the server's default offset.
-const pool = new Pool({
-  connectionString: env.DATABASE_URL,
-  ...PG_UTC_OPTIONS,
-  max: 1,
-});
+const pool = createPool({ connectionString: env.DATABASE_URL, max: 1 });
 
 export const db = drizzle({ client: pool, casing: 'snake_case', schema });
 
