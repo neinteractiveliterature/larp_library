@@ -35,7 +35,7 @@
     "@sentry/react-router": "^11.10.0",
     "@types/react": "19.3.4",
     "better-auth": "^1.7.14",
-    "better-call": "1.4.6",
+    "better-call": "1.4.9",
     "bootstrap": "5.3.9",
     "bootstrap-icons": "1.13.2",
     "classnames": "2.5.1",
