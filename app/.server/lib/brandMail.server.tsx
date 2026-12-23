@@ -1,12 +1,12 @@
+import { sendTemplatedMail } from '@ballast-js/mail/react-email';
 import type { Transporter } from 'nodemailer';
 import { BrandApproved } from '~/.server/emails/templates/BrandApproved.server';
 import { BrandMembershipInvitation } from '~/.server/emails/templates/BrandMembershipInvitation.server';
 import { BrandPending } from '~/.server/emails/templates/BrandPending.server';
-import { sendTemplatedMail } from '~/.server/emails/send';
 import { db as realDb, type ReadDb } from '~/.server/db';
 import { listAdminsWithEmail } from '~/.server/repositories/users.server';
 import { absoluteUrl } from '~/.server/lib/absoluteUrl.server';
-import { mailTransport as realMailTransport } from '~/.server/lib/mail.server';
+import { MAIL_FROM, mailTransport as realMailTransport } from '~/.server/lib/mail.server';
 
 // The emails the brand features send. They go out after the change that caused them has been saved, and a failure to send
 // one is logged rather than thrown: by then the brand or the invitation exists, so failing the request would only leave the
@@ -38,6 +38,7 @@ export async function sendBrandPendingEmail(
 
     await sendTemplatedMail({
       transport,
+      from: MAIL_FROM,
       to: admins.map((admin) => ({ name: admin.name, address: admin.email! })),
       subject: `New brand for approval on Larp Library: ${brand.name}`,
       element: (
@@ -65,6 +66,7 @@ export async function sendBrandApprovedEmail(
   await deliverQuietly('brand approved', () =>
     sendTemplatedMail({
       transport,
+      from: MAIL_FROM,
       to,
       subject: `${brand.name} is approved on Larp Library!`,
       element: <BrandApproved brandName={brand.name} brandUrl={absoluteUrl(`/brands/${brand.slug}`)} />,
@@ -82,6 +84,7 @@ export async function sendBrandInvitationEmail(
   await deliverQuietly('brand invitation', () =>
     sendTemplatedMail({
       transport,
+      from: MAIL_FROM,
       to: invitation.email,
       subject: invitedBy
         ? `${invitedBy.name} invited you to join ${brand.name} on Larp Library`
