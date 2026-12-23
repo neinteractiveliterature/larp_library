@@ -7,10 +7,14 @@ import { env } from '~/.server/env';
 import { db } from '~/.server/db';
 import * as schema from '~/.server/db/schema';
 import { intercodeProfileFromAccessToken } from '~/.server/lib/intercodeProfile.server';
+import { revokeIntercodeToken } from '~/.server/lib/intercodeToken.server';
 
 export const INTERCODE_PROVIDER_ID = 'intercode';
 
 const intercodeKeys = createRemoteJWKSet(new URL('/oauth/discovery/keys', env.INTERCODE_URL));
+
+/** The tokens are revoked at sign-in, so there's nothing worth keeping */
+const withoutTokens = async () => ({ data: { accessToken: null, refreshToken: null, idToken: null } });
 
 export const auth = betterAuth({
   // The setting can also carry the previous secret, during a rotation
@@ -32,6 +36,9 @@ export const auth = betterAuth({
       admin: { type: 'boolean', required: false, input: false, defaultValue: false },
     },
   },
+  databaseHooks: {
+    account: { create: { before: withoutTokens }, update: { before: withoutTokens } },
+  },
   plugins: [
     genericOAuth({
       config: [
@@ -39,7 +46,9 @@ export const auth = betterAuth({
           providerId: INTERCODE_PROVIDER_ID,
           clientId: env.INTERCODE_APP_ID,
           clientSecret: env.INTERCODE_APP_SECRET,
-          discoveryUrl: new URL('/.well-known/openid-configuration', env.INTERCODE_URL).toString(),
+          // Fixed rather than discovered: discovery has no timeout, so a slow Intercode could stall cold starts
+          authorizationUrl: new URL('/oauth/authorize', env.INTERCODE_URL).toString(),
+          tokenUrl: new URL('/oauth/token', env.INTERCODE_URL).toString(),
           scopes: ['public', 'openid'],
           pkce: true,
           // The Intercode user id: the same value Rails stored in users.uid, so existing users keep their rows.
@@ -49,7 +58,20 @@ export const auth = betterAuth({
           },
           getUserInfo: async (tokens) => {
             if (!tokens.accessToken) return null;
-            return intercodeProfileFromAccessToken(tokens.accessToken, intercodeKeys);
+            try {
+              return await intercodeProfileFromAccessToken(tokens.accessToken, intercodeKeys);
+            } finally {
+              // Revoke the refresh token if there is one: that revokes its access token too
+              await revokeIntercodeToken(
+                tokens.refreshToken ?? tokens.accessToken,
+                tokens.refreshToken ? 'refresh_token' : 'access_token',
+                {
+                  intercodeUrl: env.INTERCODE_URL,
+                  clientId: env.INTERCODE_APP_ID,
+                  clientSecret: env.INTERCODE_APP_SECRET,
+                },
+              );
+            }
           },
           mapProfileToUser: (profile) => ({
             firstname: profile.firstname,
