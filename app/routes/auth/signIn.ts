@@ -1,6 +1,6 @@
+import { safeReturnTo } from '@ballast-js/auth';
+import { redirectWithCookies } from '@ballast-js/auth/server';
 import { auth, INTERCODE_PROVIDER_ID } from '~/.server/lib/auth.server';
-import { redirectWithCookies } from '~/.server/lib/authRedirects.server';
-import { safeReturnTo } from '~/.server/lib/safeReturnTo';
 import type { Route } from './+types/signIn';
 
 /** Sends the visitor to Intercode to sign in, and brings them back to `returnTo` (a path on this site) afterward. */

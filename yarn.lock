@@ -565,6 +565,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ballast-js/auth@npm:^0.9.0":
+  version: 0.9.0
+  resolution: "@ballast-js/auth@npm:0.9.0"
+  dependencies:
+    "@ballast-js/core": "npm:^0.9.0"
+  peerDependencies:
+    better-auth: ^1.7.0
+    better-call: ^1.4.0
+    react-router: ^8.0.0
+    zod: ^4.0.0
+  peerDependenciesMeta:
+    better-auth:
+      optional: true
+    better-call:
+      optional: true
+    zod:
+      optional: true
+  checksum: 10/97bcedcc25976274967aa27f543cb0c576a7bf078b0a5a5be6fcb108b97ae34906a4d4ae1ec58d8ecf36901623b85ce1ae87a04f77e68a13e67e8f09fce6cc6d
+  languageName: node
+  linkType: hard
+
 "@ballast-js/config@npm:^0.9.0":
   version: 0.9.0
   resolution: "@ballast-js/config@npm:0.9.0"
@@ -7740,6 +7761,7 @@ __metadata:
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
     "@ballast-js/app": "npm:^0.9.0"
     "@ballast-js/attachments": "npm:^0.9.0"
+    "@ballast-js/auth": "npm:^0.9.0"
     "@ballast-js/config": "npm:^0.9.0"
     "@ballast-js/database": "npm:^0.9.0"
     "@ballast-js/errors": "npm:^0.9.0"
@@ -7775,6 +7797,7 @@ __metadata:
     "@vitest/coverage-v8": "npm:^5.0.0"
     "@vitest/ui": "npm:^5.0.0"
     better-auth: "npm:^1.7.14"
+    better-call: "npm:1.4.6"
     bootstrap: "npm:5.3.9"
     bootstrap-icons: "npm:1.13.2"
     classnames: "npm:2.5.1"

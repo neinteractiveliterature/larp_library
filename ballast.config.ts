@@ -1,4 +1,5 @@
 import { defineBallast } from '@ballast-js/app/config';
+import { auth } from '@ballast-js/auth/plugin';
 import { database } from '@ballast-js/database/plugin';
 import { sentry } from '@ballast-js/errors/sentry/plugin';
 import { mail } from '@ballast-js/mail/plugin';
@@ -11,6 +12,8 @@ export default defineBallast({
   plugins: [
     // Runs every pending Drizzle migration before the new code is deployed, and builds the database driver into the server
     database({ migrator: true }),
+    // Loads the session and the signed-in user on every request
+    auth({ server: './app/.server/authOptions' }),
     // Lets the functions send through SES
     mail(),
     sentry({ client: './app/sentry.client', server: './app/.server/sentry', browserDsn: 'SENTRY_DSN' }),

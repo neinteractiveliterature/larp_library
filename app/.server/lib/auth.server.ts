@@ -1,3 +1,4 @@
+import { currentSecret } from '@ballast-js/auth/better-auth';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { genericOAuth } from 'better-auth/plugins';
@@ -12,7 +13,8 @@ export const INTERCODE_PROVIDER_ID = 'intercode';
 const intercodeKeys = createRemoteJWKSet(new URL('/oauth/discovery/keys', env.INTERCODE_URL));
 
 export const auth = betterAuth({
-  secret: env.BETTER_AUTH_SECRET,
+  // The setting can also carry the previous secret, during a rotation
+  secret: currentSecret(env.BETTER_AUTH_SECRET),
   // Set explicitly, not worked out from each request's Host header: the deployed function is behind CloudFront, and the callback
   // URL sent to Intercode must be exactly the one registered there
   baseURL: env.APP_URL_BASE,
