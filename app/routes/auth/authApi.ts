@@ -1,11 +1,9 @@
+import { betterAuthRoute } from '@ballast-js/auth/better-auth';
 import { auth } from '~/.server/lib/auth.server';
-import type { Route } from './+types/authApi';
 
-// better-auth's own endpoints (OAuth callbacks, session lookup and so on), all under /api/auth
-export function loader({ request }: Route.LoaderArgs) {
-  return auth.handler(request);
-}
+// better-auth's own endpoints (OAuth callbacks, session lookup and so on), all under /api/auth. Exported one at a time:
+// React Router's build can't remove a destructured export from the browser bundle.
+const authRoute = betterAuthRoute(auth);
 
-export function action({ request }: Route.ActionArgs) {
-  return auth.handler(request);
-}
+export const loader = authRoute.loader;
+export const action = authRoute.action;

@@ -1,11 +1,12 @@
 import * as Sentry from '@sentry/react-router';
+import ballastMiddleware from 'virtual:ballast/middleware';
 import { useEffect } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLoaderData } from 'react-router';
 import AppProviders from '~/components/AppProviders';
 import { formatPageTitle } from '~/lib/pageTitle';
 import RouteErrorDisplay from '~/components/RouteErrorDisplay';
 import { userContext } from '~/.server/lib/authContext';
-import { authMiddleware } from '~/.server/lib/authMiddleware';
+import { abilityMiddleware } from '~/.server/lib/abilityMiddleware';
 import type { Route } from './+types/root';
 
 import '~/styles/application.scss';
@@ -15,8 +16,8 @@ export function meta() {
   return [{ title: formatPageTitle() }];
 }
 
-// Looks up who's signed in (and what they may do) before any loader runs
-export const middleware: Route.MiddlewareFunction[] = [authMiddleware];
+// Looks up who's signed in (see ballast.config.ts) and what they may do, before any loader runs
+export const middleware: Route.MiddlewareFunction[] = [...ballastMiddleware, abilityMiddleware];
 
 export function loader({ context }: Route.LoaderArgs) {
   return { currentUserId: context.get(userContext)?.id ?? null };
