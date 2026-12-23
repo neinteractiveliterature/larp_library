@@ -1,3 +1,4 @@
+import { ballast } from '@ballast-js/app/vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +9,8 @@ function absolutePath(relativePath: string) {
 
 // Deliberately separate from vite.config.mts: tests don't need the React Router plugin or its build hooks
 export default defineConfig({
-  plugins: [react()],
+  // ballast() provides the virtual:ballast modules the entry files import
+  plugins: [ballast(), react()],
   resolve: {
     // "~/" is the app's code (app/), so tests don't need long relative paths up to it; see tsconfig.json
     alias: [{ find: /^~\//, replacement: absolutePath('./app/') }],

@@ -14,21 +14,15 @@
     "target": "es6", // specify ECMAScript target version
     "allowJs": true, // allow a partial TypeScript and JavaScript codebase,
     "allowSyntheticDefaultImports": true,
-    "typeRoots": [
-      "node_modules/@types",
-      "app/@types",
-    ],
-    "lib": [
-      "DOM",
-      "DOM.Iterable",
-      "ES2022"
-    ],
+    "types": ["@ballast-js/app/virtual"],
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "noImplicitAny": true,
     "skipLibCheck": true
   },
   "include": [
     "./app/",
     "./app/.server/**/*",
+    "./ballast.config.ts",
     "./test/",
     "./.react-router/types/**/*",
     ".eslintrc.js"

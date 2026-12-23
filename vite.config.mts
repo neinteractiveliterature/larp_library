@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite';
+import { ballast } from '@ballast-js/app/vite';
 import { reactRouter } from '@react-router/dev/vite';
 import { sentryReactRouter } from '@sentry/react-router/vite';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig((config) => ({
   plugins: [
+    ballast(),
     reactRouter(),
     // Instruments the database driver while the server is built (the deployed function can't hook it as it loads), which
     // is what makes queries show up as spans. Source maps are uploaded by the build's own step, see react-router.config.ts.
