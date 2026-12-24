@@ -506,14 +506,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/app@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "@ballast-js/app@npm:0.9.0"
+"@ballast-js/app@npm:^0.10.0":
+  version: 0.10.0
+  resolution: "@ballast-js/app@npm:0.10.0"
   dependencies:
-    "@ballast-js/core": "npm:^0.9.0"
+    "@ballast-js/core": "npm:^0.10.0"
+    cron-parser: "npm:^5.11.0"
   peerDependencies:
-    "@ballast-js/config": ^0.9.0
-    "@ballast-js/errors": ^0.9.0
+    "@ballast-js/config": ^0.10.0
+    "@ballast-js/errors": ^0.10.0
     "@react-router/node": ^8.0.0
     isbot: ^5.0.0
     react: ^19.0.0
@@ -536,7 +537,9 @@ __metadata:
       optional: true
     vite:
       optional: true
-  checksum: 10/6621e67051f96ba5c7d7dc5cace8df462022c1fc49ef12401f13db0725e766e812f4e07e2e27a84c67565434e71a8e15a3657aeab92e939894429ae7f4e13c1d
+  bin:
+    ballast-container: ./dist/container/cli.js
+  checksum: 10/e4b26a741108ba2cb95662baaf9e3718e482d091d6370359201f70b7a7a0867381163606b88612750bbf95fd19c9c598d83eef2304628644c60c873cbe90bf20
   languageName: node
   linkType: hard
 
@@ -596,6 +599,18 @@ __metadata:
     sst:
       optional: true
   checksum: 10/697d999fde4b3c675477f0f465749051439a0cfb1248811d8283a551787c5dba9bf6e6faf0e7f071f1685150210cfd0c4162da4923c18ccd65254cf1b57cd55e
+  languageName: node
+  linkType: hard
+
+"@ballast-js/core@npm:^0.10.0":
+  version: 0.10.0
+  resolution: "@ballast-js/core@npm:0.10.0"
+  peerDependencies:
+    react-router: ^8.0.0
+  peerDependenciesMeta:
+    react-router:
+      optional: true
+  checksum: 10/47dc2299204d6195cb96a84ce280b759581820213ba1cfd777f44eeca76e03ccb67738ca93e6ea9ce7fec2f515482e040e12a4ef4aa2c0e8a6b1951b2bad5d03
   languageName: node
   linkType: hard
 
@@ -4528,6 +4543,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cron-parser@npm:^5.11.0":
+  version: 5.11.0
+  resolution: "cron-parser@npm:5.11.0"
+  dependencies:
+    luxon: "npm:^3.7.2"
+  checksum: 10/d1283f89cc620c560e7608e27ce3ef4897adaed9f12aeddc1b264ad81a9a202243968a863f535263cf483be5d893297ea3711114982f38c00ce659e951a94ff3
+  languageName: node
+  linkType: hard
+
 "css.escape@npm:^1.5.1":
   version: 1.5.1
   resolution: "css.escape@npm:1.5.1"
@@ -6098,7 +6122,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"luxon@npm:3.7.2":
+"luxon@npm:3.7.2, luxon@npm:^3.7.2":
   version: 3.7.2
   resolution: "luxon@npm:3.7.2"
   checksum: 10/b24cd205ed306ce7415991687897dcc4027921ae413c9116590bc33a95f93b86ce52cf74ba72b4f5c5ab1c10090517f54ac8edfb127c049e0bf55b90dc2260be
@@ -7776,7 +7800,7 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3.1161.0"
     "@aws-sdk/client-sesv2": "npm:^3.1161.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
-    "@ballast-js/app": "npm:^0.9.0"
+    "@ballast-js/app": "npm:^0.10.0"
     "@ballast-js/attachments": "npm:^0.9.0"
     "@ballast-js/auth": "npm:^0.9.0"
     "@ballast-js/config": "npm:^0.9.0"
