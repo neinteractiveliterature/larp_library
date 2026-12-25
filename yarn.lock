@@ -506,15 +506,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/app@npm:^0.10.0":
-  version: 0.10.4
-  resolution: "@ballast-js/app@npm:0.10.4"
+"@ballast-js/app@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "@ballast-js/app@npm:0.11.0"
   dependencies:
-    "@ballast-js/core": "npm:^0.10.4"
+    "@ballast-js/core": "npm:^0.11.0"
     cron-parser: "npm:^5.11.0"
   peerDependencies:
-    "@ballast-js/config": ^0.10.4
-    "@ballast-js/errors": ^0.10.4
+    "@ballast-js/config": ^0.11.0
+    "@ballast-js/errors": ^0.11.0
     "@react-router/node": ^8.0.0
     isbot: ^5.0.0
     react: ^19.0.0
@@ -539,7 +539,7 @@ __metadata:
       optional: true
   bin:
     ballast-container: ./dist/container/cli.js
-  checksum: 10/18fb19c97eb0a5846e7f2d4ae0dd19a12619d9293bee93d4fb161d268d9c8567336696e7dc370d90c8be48985a1165658b7895be86265fad94a6927b58944f58
+  checksum: 10/90111dda124f5e9850174085e4506052eb02674b60dd2806703017cd4079546e4bca4d5dca2ccf8e26951a55ca3867db92a420f6951c18a040da519ec236335b
   languageName: node
   linkType: hard
 
@@ -602,15 +602,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/core@npm:^0.10.4":
-  version: 0.10.4
-  resolution: "@ballast-js/core@npm:0.10.4"
+"@ballast-js/core@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "@ballast-js/core@npm:0.11.0"
   peerDependencies:
     react-router: ^8.0.0
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10/d1965c82137589f5caa4fe3a1179b616db130efc3d036e58b7d273909f05f5c20c52b82f7d482a99ed7d78e751d1eebf383dd3ee9681f5b1f976ccedd69258d6
+  checksum: 10/31bbb42f49b632409b1a66a152f2e1f0faef9f609a6fcbaebda711a943ab82ffce6a716845bbf9d472b8ac5edb8c38779fd72925e5cb8181beb08fe525dc2c4e
   languageName: node
   linkType: hard
 
@@ -7803,7 +7803,7 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3.1161.0"
     "@aws-sdk/client-sesv2": "npm:^3.1161.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
-    "@ballast-js/app": "npm:^0.10.0"
+    "@ballast-js/app": "npm:^0.11.0"
     "@ballast-js/attachments": "npm:^0.9.0"
     "@ballast-js/auth": "npm:^0.9.0"
     "@ballast-js/config": "npm:^0.9.0"
