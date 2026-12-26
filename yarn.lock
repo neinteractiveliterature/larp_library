@@ -589,6 +589,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ballast-js/config@npm:^0.11.0":
+  version: 0.11.1
+  resolution: "@ballast-js/config@npm:0.11.1"
+  peerDependencies:
+    sst: ^4.0.0
+    zod: ^4.0.0
+  peerDependenciesMeta:
+    sst:
+      optional: true
+  checksum: 10/e857a32b1aeaabf5113094638a9d41305615593b5f5c35c5413b2798f34a2c225bf7d10a2ac1d7eaafe7dea9d575a0ef5f689cc4f327deeaec91690107798114
+  languageName: node
+  linkType: hard
+
 "@ballast-js/config@npm:^0.9.0":
   version: 0.9.0
   resolution: "@ballast-js/config@npm:0.9.0"
@@ -7806,7 +7819,7 @@ __metadata:
     "@ballast-js/app": "npm:^0.11.0"
     "@ballast-js/attachments": "npm:^0.9.0"
     "@ballast-js/auth": "npm:^0.9.0"
-    "@ballast-js/config": "npm:^0.9.0"
+    "@ballast-js/config": "npm:^0.11.0"
     "@ballast-js/database": "npm:^0.9.0"
     "@ballast-js/errors": "npm:^0.9.0"
     "@ballast-js/mail": "npm:^0.9.0"
