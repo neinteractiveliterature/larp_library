@@ -20,7 +20,7 @@
     "@ballast-js/auth": "^0.9.0",
     "@ballast-js/config": "^0.9.0",
     "@ballast-js/database": "^0.9.0",
-    "@ballast-js/errors": "^0.9.0",
+    "@ballast-js/errors": "^0.11.0",
     "@ballast-js/mail": "^0.9.0",
     "@casl/ability": "^7.1.1",
     "@codemirror/lang-markdown": "6.5.2",

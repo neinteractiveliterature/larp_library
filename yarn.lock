@@ -644,11 +644,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "@ballast-js/errors@npm:0.9.0"
+"@ballast-js/errors@npm:^0.11.0":
+  version: 0.11.1
+  resolution: "@ballast-js/errors@npm:0.11.1"
   dependencies:
-    "@ballast-js/core": "npm:^0.9.0"
+    "@ballast-js/core": "npm:^0.11.1"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -657,7 +657,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10/d756061058be5e8e9afebe39a09bea6214e055af76ae752d6d2a996c88592d792c38f21842361c831b6b72756a88aae26d53323accc8565787879001879c1fb4
+  checksum: 10/e2f9984fb17983c76172eefcc3fc2f0342f71c9da2b71595423971a0c130e179157623f9683d56689d9b1d145e92d81ce15a2be5bc22e3aacf8cbbf2188c5c92
   languageName: node
   linkType: hard
 
@@ -7808,7 +7808,7 @@ __metadata:
     "@ballast-js/auth": "npm:^0.9.0"
     "@ballast-js/config": "npm:^0.9.0"
     "@ballast-js/database": "npm:^0.9.0"
-    "@ballast-js/errors": "npm:^0.9.0"
+    "@ballast-js/errors": "npm:^0.11.0"
     "@ballast-js/mail": "npm:^0.9.0"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
