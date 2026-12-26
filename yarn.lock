@@ -568,11 +568,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/auth@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "@ballast-js/auth@npm:0.9.0"
+"@ballast-js/auth@npm:^0.11.0":
+  version: 0.11.1
+  resolution: "@ballast-js/auth@npm:0.11.1"
   dependencies:
-    "@ballast-js/core": "npm:^0.9.0"
+    "@ballast-js/core": "npm:^0.11.1"
   peerDependencies:
     better-auth: ^1.7.0
     better-call: ^1.4.0
@@ -585,7 +585,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10/97bcedcc25976274967aa27f543cb0c576a7bf078b0a5a5be6fcb108b97ae34906a4d4ae1ec58d8ecf36901623b85ce1ae87a04f77e68a13e67e8f09fce6cc6d
+  checksum: 10/47e49eb26a93a7523937b4e5d109cca26588bd5208232d43190b718b39cd1c517dcf3943efcdf87e118e84ea2d994db181f0503cc207c9e0fb4dd9adeee2db5d
   languageName: node
   linkType: hard
 
@@ -7805,7 +7805,7 @@ __metadata:
     "@aws-sdk/s3-request-presigner": "npm:^3.1161.0"
     "@ballast-js/app": "npm:^0.11.0"
     "@ballast-js/attachments": "npm:^0.9.0"
-    "@ballast-js/auth": "npm:^0.9.0"
+    "@ballast-js/auth": "npm:^0.11.0"
     "@ballast-js/config": "npm:^0.9.0"
     "@ballast-js/database": "npm:^0.9.0"
     "@ballast-js/errors": "npm:^0.9.0"
