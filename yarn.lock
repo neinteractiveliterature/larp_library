@@ -661,11 +661,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/mail@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "@ballast-js/mail@npm:0.9.0"
+"@ballast-js/mail@npm:^0.11.0":
+  version: 0.11.1
+  resolution: "@ballast-js/mail@npm:0.11.1"
   dependencies:
-    "@ballast-js/core": "npm:^0.9.0"
+    "@ballast-js/core": "npm:^0.11.1"
   peerDependencies:
     "@aws-sdk/client-sesv2": ^3.0.0
     "@react-email/render": ^2.0.0
@@ -678,7 +678,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10/9ce3ea48a59253366dbb0da4830f103d7480ffe6f890618273b5df21cc38908d69ba3ebf3da4f751fe1f10b8211c5c78ad11c5a66fd770e0987be8015376dc02
+  checksum: 10/83f075e2aff078670e4938171cbf7e5e1dc41454b52a871be0788986c448c2b03c4ef5a19eada8cf9dba9e390cec15e657b66743c385e630e91ef55883c592a0
   languageName: node
   linkType: hard
 
@@ -7809,7 +7809,7 @@ __metadata:
     "@ballast-js/config": "npm:^0.9.0"
     "@ballast-js/database": "npm:^0.9.0"
     "@ballast-js/errors": "npm:^0.9.0"
-    "@ballast-js/mail": "npm:^0.9.0"
+    "@ballast-js/mail": "npm:^0.11.0"
     "@casl/ability": "npm:^7.1.1"
     "@codemirror/lang-markdown": "npm:6.5.2"
     "@dnd-kit/core": "npm:6.3.1"
