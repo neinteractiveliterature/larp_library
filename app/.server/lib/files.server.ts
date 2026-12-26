@@ -1,5 +1,5 @@
 import { defineAttachments } from '@ballast-js/attachments';
-import { createAttachments, type FileStore } from '@ballast-js/attachments/server';
+import { createPgAttachments, type FileStore } from '@ballast-js/attachments/pg/server';
 import { db as realDb, type Db } from '~/.server/db';
 import { attachments, blobVariants, blobs } from '~/.server/db/schema';
 import { bucketStore } from '~/.server/lib/storage.server';
@@ -20,7 +20,7 @@ export const PROJECT_FILES = { recordType: 'project', name: 'files' } as const;
 /** @ballast-js/attachments over a database and a store, plus the store itself for deleting files once a transaction commits */
 export function createFiles({ db, store }: { db: Db; store: FileStore }) {
   return {
-    ...createAttachments<number>({
+    ...createPgAttachments<number>({
       db,
       tables: { blobs, attachments, blobVariants },
       definitions: attachmentDefinitions,

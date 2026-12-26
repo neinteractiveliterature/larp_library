@@ -48,9 +48,9 @@ export default $config({
           }
         : {};
 
-    const { appInfra } = await import('@ballast-js/app/sst');
+    const { sstAppInfra } = await import('@ballast-js/app/sst');
     const { default: config } = await import('./ballast.config');
-    await appInfra({
+    await sstAppInfra({
       config,
       values: {
         ...productionSecrets,

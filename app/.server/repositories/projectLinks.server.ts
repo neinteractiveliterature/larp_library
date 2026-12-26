@@ -1,4 +1,4 @@
-import { withAdvisoryLock } from '@ballast-js/database';
+import { withPgAdvisoryLock } from '@ballast-js/database';
 import { and, asc, eq, sql } from 'drizzle-orm';
 import type { DbOrTx, ReadDb } from '~/.server/db';
 import { moveItem } from '~/.server/db/orderedList.server';
@@ -38,7 +38,7 @@ export async function appendProjectLink(
   projectId: number,
   values: { title: string; url: string; icon: string | null },
 ) {
-  return withAdvisoryLock(db, `project_links:${projectId}`, async (tx) => {
+  return withPgAdvisoryLock(db, `project_links:${projectId}`, async (tx) => {
     const [{ last }] = await tx
       .select({ last: sql<number>`coalesce(max(${projectLinks.position}), 0)` })
       .from(projectLinks)
@@ -62,7 +62,7 @@ export async function updateProjectLink(
 
 /** Deletes a link, closing up the gap in the order of the project's others */
 export async function removeProjectLink(db: DbOrTx, link: { id: number; projectId: number }) {
-  await withAdvisoryLock(db, `project_links:${link.projectId}`, async (tx) => {
+  await withPgAdvisoryLock(db, `project_links:${link.projectId}`, async (tx) => {
     await tx.delete(projectLinks).where(eq(projectLinks.id, link.id));
     await numberLinks(tx, await linkIdsInOrder(tx, link.projectId));
   });
@@ -70,7 +70,7 @@ export async function removeProjectLink(db: DbOrTx, link: { id: number; projectI
 
 /** Moves a link to `destinationIndex` (counting from 0) in its project's list of links */
 export async function moveProjectLinkTo(db: DbOrTx, link: { id: number; projectId: number }, destinationIndex: number) {
-  await withAdvisoryLock(db, `project_links:${link.projectId}`, async (tx) => {
+  await withPgAdvisoryLock(db, `project_links:${link.projectId}`, async (tx) => {
     const ids = await linkIdsInOrder(tx, link.projectId);
     await numberLinks(tx, moveItem(ids, ids.indexOf(link.id), destinationIndex));
   });

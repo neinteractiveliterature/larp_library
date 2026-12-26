@@ -1,8 +1,8 @@
 import { defineBallast } from '@ballast-js/app/config';
 import { auth } from '@ballast-js/auth/plugin';
-import { database } from '@ballast-js/database/plugin';
+import { pgDatabase } from '@ballast-js/database/plugin';
 import { sentry } from '@ballast-js/errors/sentry/plugin';
-import { mail } from '@ballast-js/mail/plugin';
+import { sesMail } from '@ballast-js/mail/plugin';
 import { manifest } from './app/.server/envManifest';
 
 // What the app is built from: see vite.config.mts, the entry files and sst.config.ts, which all read this. It's loaded at
@@ -11,11 +11,11 @@ export default defineBallast({
   manifest,
   plugins: [
     // Runs every pending Drizzle migration before the new code is deployed, and builds the database driver into the server
-    database({ migrator: true }),
+    pgDatabase({ migrator: true }),
     // Loads the session and the signed-in user on every request
     auth({ server: './app/.server/authOptions' }),
     // Lets the functions send through SES
-    mail(),
+    sesMail(),
     sentry({ client: './app/sentry.client', server: './app/.server/sentry', browserDsn: 'SENTRY_DSN' }),
   ],
 });
