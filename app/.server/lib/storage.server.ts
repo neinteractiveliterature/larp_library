@@ -1,4 +1,4 @@
-import type { FileStore } from '@ballast-js/attachments/server';
+import type { FileStore } from '@ballast-js/attachments/pg/server';
 import { s3Store } from '@ballast-js/attachments/s3';
 import { env } from '~/.server/env';
 

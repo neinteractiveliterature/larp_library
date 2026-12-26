@@ -1,4 +1,4 @@
-import { attachmentTables } from '@ballast-js/attachments/drizzle';
+import { pgAttachmentTables } from '@ballast-js/attachments/pg/drizzle';
 import { relations, sql } from 'drizzle-orm';
 import {
   boolean,
@@ -227,7 +227,7 @@ export const projectsTags = pgTable(
 
 // Files attached to records (see ~/.server/lib/files.server): a project's downloads are the `files` attachment of a project.
 // Whoever uploaded a blob is kept while they exist; deleting the user just forgets who did.
-export const { blobs, attachments, blobVariants } = attachmentTables(
+export const { blobs, attachments, blobVariants } = pgAttachmentTables(
   integer().references(() => users.id, { onDelete: 'set null' }),
 );
 
