@@ -6785,10 +6785,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nodemailer@npm:^10.3.1":
-  version: 10.6.11
-  resolution: "nodemailer@npm:10.6.11"
-  checksum: 10/c045434897dbf087bcef1239fb1b72d20c449ff801fd99006a02bb66ba711c5e3d539eb0d7876239fe3c669d1bd2abc292db33dfe57795652e1ebebb91d3f079
+"nodemailer@npm:^11.0.0":
+  version: 11.4.0
+  resolution: "nodemailer@npm:11.4.0"
+  checksum: 10/57dc630bfc488463c259f124cb63b7af411a3d545a1d007516021ab219c150df8422b43aa68278161fe4d4c6a89f10846522326de429214b86d6a1dd09e40a66
   languageName: node
   linkType: hard
 
@@ -7851,7 +7851,7 @@ __metadata:
     lint-staged: "npm:17.7.1"
     lodash: "npm:4.18.1"
     luxon: "npm:3.7.2"
-    nodemailer: "npm:^10.3.1"
+    nodemailer: "npm:^11.0.0"
     oxlint: "npm:^1.90.0"
     pg: "npm:^8.23.1"
     prettier: "npm:3.10.3"
