@@ -544,17 +544,18 @@ __metadata:
   linkType: hard
 
 "@ballast-js/attachments@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "@ballast-js/attachments@npm:0.11.1"
+  version: 0.11.2
+  resolution: "@ballast-js/attachments@npm:0.11.2"
   dependencies:
-    "@ballast-js/core": "npm:^0.11.1"
-    "@ballast-js/database": "npm:^0.11.1"
+    "@ballast-js/core": "npm:^0.11.2"
+    "@ballast-js/database": "npm:^0.11.2"
   peerDependencies:
     "@aws-sdk/client-s3": ^3.0.0
     "@aws-sdk/s3-request-presigner": ^3.0.0
     drizzle-orm: ^0.45.4
     heic-to: ^1.0.0
     sharp: "*"
+    vitest: ^5.0.0
   peerDependenciesMeta:
     "@aws-sdk/client-s3":
       optional: true
@@ -564,7 +565,9 @@ __metadata:
       optional: true
     sharp:
       optional: true
-  checksum: 10/8189ebe1b0020c6500d1bda1cd21ac66ec9558749d34a76612eaa751c92d050808101f2ce23358c4d0801c60aa47e2aeef02de78774550673983697b22b541b2
+    vitest:
+      optional: true
+  checksum: 10/d9ad2ae85f793ae91651ced65a58a7ccd7e31cf5412c986cb46c4859cfff02b94bf71cd828b63a2ef5141fc4df627c99a08ad47df5170a715c291009a33a12c2
   languageName: node
   linkType: hard
 
@@ -589,16 +592,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/config@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "@ballast-js/config@npm:0.11.1"
+"@ballast-js/config@npm:^0.11.1, @ballast-js/config@npm:^0.11.2":
+  version: 0.11.2
+  resolution: "@ballast-js/config@npm:0.11.2"
   peerDependencies:
     sst: ^4.0.0
     zod: ^4.0.0
   peerDependenciesMeta:
     sst:
       optional: true
-  checksum: 10/e857a32b1aeaabf5113094638a9d41305615593b5f5c35c5413b2798f34a2c225bf7d10a2ac1d7eaafe7dea9d575a0ef5f689cc4f327deeaec91690107798114
+  checksum: 10/c28b5b5f607ce10a586842f22d3cf01f8d4e4b03abd63af8f0445bf1f4e48664e98e268c3abb022c37d58353c4901623b3026113bf46a645f58e43e1c5b54c86
   languageName: node
   linkType: hard
 
@@ -614,12 +617,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/database@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "@ballast-js/database@npm:0.11.1"
+"@ballast-js/database@npm:^0.11.1, @ballast-js/database@npm:^0.11.2":
+  version: 0.11.2
+  resolution: "@ballast-js/database@npm:0.11.2"
   dependencies:
-    "@ballast-js/config": "npm:^0.11.1"
-    "@ballast-js/core": "npm:^0.11.1"
+    "@ballast-js/config": "npm:^0.11.2"
+    "@ballast-js/core": "npm:^0.11.2"
   peerDependencies:
     "@libsql/client": ^0.18.0
     drizzle-orm: ^0.45.4
@@ -633,7 +636,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10/f007d11f878b913b75dde80987a51bff20e5c105a06371194a154a54b7187f6ed5fbb492ec38928a5a6ee72a19a710dacfc06c6827014a7b5a359a61a1394e17
+  checksum: 10/54dcf3ffe3fb92cc7b33fbd083077be12ea7e8553a46d1dca024e2bc46d20ef018dd172bdd1a6d0e64d05530502e6c7e592c40814ad3a633048cbbee3a292a00
   languageName: node
   linkType: hard
 
