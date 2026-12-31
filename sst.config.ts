@@ -92,7 +92,6 @@ export default $config({
                 }
               : undefined,
           server: {
-            runtime: 'nodejs22.x',
             architecture: 'arm64',
             memory: '1024 MB',
             timeout: '20 seconds',
